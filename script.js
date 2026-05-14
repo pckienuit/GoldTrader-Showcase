@@ -369,184 +369,214 @@ function initReveal(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 }
 
-// ── PERFORMANCE CHARTS ─────────────────────────────────────
-function initPerfCharts(){
+// ── CANVAS HELPER (HiDPI-aware setup) ──────────────────────
+function setupCanvas(canvas, cssH) {
+  // Parent's clientWidth includes padding. Padding is 1.5rem (24px) per side = 48px
+  let cssW = (canvas.parentElement.clientWidth || 400) - 48;
+  if (cssW < 100) cssW = 400;
 
-  // -- Regime Donut Chart (main branch - 621 trades) --
-  const regimeCanvas = document.getElementById('chart-regime');
-  if(regimeCanvas){
-    const ctx = regimeCanvas.getContext('2d');
-    const W = regimeCanvas.width = regimeCanvas.offsetWidth;
-    const H = regimeCanvas.height = 200;
-    const cx = W/2, cy = H/2, R = Math.min(cx,cy) - 20, r = R * 0.55;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width  = cssW * dpr;
+  canvas.height = cssH * dpr;
+  canvas.style.height = cssH + 'px';
+  // We do NOT set canvas.style.width here; CSS width: 100% manages it to prevent overflow
 
-    const regimes = [
-      { name:'TRENDING', count:330, wr:40.9, profit:319.18, color:'#F59E0B' },
-      { name:'PENDING_BREAKOUT', count:271, wr:41.0, profit:83.87, color:'#38BDF8' },
-      { name:'SIDEWAYS', count:7, wr:28.6, profit:-15.71, color:'#64748B' },
-      { name:'STRONG_TREND', count:7, wr:14.3, profit:8.14, color:'#22C55E' },
-      { name:'MILD_TREND', count:6, wr:33.3, profit:3.60, color:'#334155' },
-    ];
-    const total = regimes.reduce((s,r)=>s+r.count,0);
-    let startAngle = -Math.PI/2;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  return { ctx, W: cssW, H: cssH };
+}
 
-    regimes.forEach(reg=>{
-      const slice = (reg.count/total) * Math.PI * 2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R, startAngle, startAngle+slice);
-      ctx.arc(cx, cy, r, startAngle+slice, startAngle, true);
-      ctx.closePath();
-      ctx.fillStyle = reg.color;
-      ctx.fill();
-      startAngle += slice;
-    });
+// ── DRAW: REGIME DONUT ─────────────────────────────────────
+function drawRegimeChart() {
+  const canvas = document.getElementById('chart-regime');
+  if (!canvas) return;
+  const { ctx, W, H } = setupCanvas(canvas, 240);
 
-    // Center text
-    ctx.fillStyle = '#F8FAFC';
-    ctx.font = 'bold 22px Archivo, sans-serif';
-    ctx.textAlign = 'center';
+  // Reserve bottom 52px for legend text, draw donut in upper area
+  const drawH = H - 52;
+  const cx = W / 2;
+  const cy = drawH / 2 + 8;
+  const R  = Math.min(W / 2 - 20, drawH / 2 - 12);
+  const r  = R * 0.55;
+
+  const regimes = [
+    { name:'TRENDING',        count:330, profit: 319.18, color:'#F59E0B' },
+    { name:'PENDING_BREAKOUT',count:271, profit:  83.87, color:'#38BDF8' },
+    { name:'SIDEWAYS',        count:  7, profit: -15.71, color:'#64748B' },
+    { name:'STRONG_TREND',    count:  7, profit:   8.14, color:'#22C55E' },
+    { name:'MILD_TREND',      count:  6, profit:   3.60, color:'#334155' },
+  ];
+  const total = regimes.reduce((s, x) => s + x.count, 0);
+  let angle = -Math.PI / 2;
+
+  const GAP = 0.022;
+  regimes.forEach(reg => {
+    const slice = (reg.count / total) * Math.PI * 2 - GAP;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, angle + GAP / 2, angle + slice + GAP / 2);
+    ctx.arc(cx, cy, r, angle + slice + GAP / 2, angle + GAP / 2, true);
+    ctx.closePath();
+    ctx.fillStyle = reg.color;
+    ctx.fill();
+    angle += slice + GAP;
+  });
+
+  // Center label
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#F8FAFC';
+  ctx.font = `bold ${Math.max(20, Math.round(R * 0.36))}px Archivo, sans-serif`;
+  ctx.fillText('621', cx, cy - 6);
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = `${Math.max(10, Math.round(R * 0.16))}px Space Grotesk, sans-serif`;
+  ctx.fillText('trades · main', cx, cy + Math.max(16, Math.round(R * 0.22)));
+
+  // Legend (HTML element below canvas)
+  const legend = document.getElementById('legend-regime');
+  if (legend) {
+    legend.innerHTML = regimes.filter(r => r.count > 5).map(r =>
+      `<span class="legend-item"><span class="legend-dot" style="background:${r.color}"></span>${r.name}&nbsp;(${r.count})&nbsp;${r.profit >= 0 ? '+' : ''}$${Math.abs(r.profit).toFixed(0)}</span>`
+    ).join('');
+  }
+}
+
+// ── DRAW: SESSION BARS ─────────────────────────────────────
+function drawSessionChart() {
+  const canvas = document.getElementById('chart-sessions');
+  if (!canvas) return;
+  const { ctx, W, H } = setupCanvas(canvas, 200);
+
+  const sessions = [
+    { name:'Asia',   count:221, profit: 49.68,  color:'#38BDF8' },
+    { name:'Europe', count:160, profit: 68.81,  color:'#F59E0B' },
+    { name:'US',     count:157, profit:112.34,  color:'#22C55E' },
+    { name:'EU-US',  count: 82, profit:123.09,  color:'#FBBF24' },
+  ];
+  const maxCount = Math.max(...sessions.map(s => s.count));
+
+  // Reserve right side for labels so they never clip
+  const padL   = 58;
+  const padR   = 115; // space for "221 trades / +$50"
+  const barH   = 28;
+  const gap    = 14;
+  const totalH = sessions.length * barH + (sessions.length - 1) * gap;
+  const padT   = (H - totalH) / 2; // Perfect vertical centering within the canvas
+  const trackW = W - padL - padR;
+
+  sessions.forEach((s, i) => {
+    const y    = padT + i * (barH + gap);
+    const barW = (s.count / maxCount) * trackW;
+
+    // Session name label
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '11px Space Grotesk, sans-serif';
+    ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillText('621', cx, cy-8);
+    ctx.fillText(s.name, padL - 8, y + barH / 2);
+
+    // Track background
+    ctx.fillStyle = '#1E293B';
+    ctx.beginPath(); ctx.roundRect(padL, y, trackW, barH, 5); ctx.fill();
+
+    // Filled bar
+    ctx.fillStyle = s.color + '70';
+    ctx.beginPath(); ctx.roundRect(padL, y, barW, barH, 5); ctx.fill();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(padL, y, barW, barH, 5); ctx.stroke();
+
+    // Right-side labels (always in padR zone → never clips)
+    const lx = padL + trackW + 10;
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = 'bold 11px Archivo, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${s.count} trades`, lx, y + barH / 2 - 6);
+    ctx.fillStyle = s.profit >= 0 ? '#22C55E' : '#EF4444';
+    ctx.font = '10px Space Grotesk, sans-serif';
+    ctx.fillText(`+$${s.profit.toFixed(0)}`, lx, y + barH / 2 + 8);
+  });
+}
+
+// ── DRAW: DAILY PNL BARS ───────────────────────────────────
+function drawDailyChart() {
+  const canvas = document.getElementById('chart-daily');
+  if (!canvas) return;
+  const { ctx, W, H } = setupCanvas(canvas, 200);
+
+  const days = [
+    { date:'Mar 02', trades: 55, profit: -28.14 },
+    { date:'Mar 03', trades:116, profit: -36.61 },
+    { date:'Mar 04', trades:158, profit: -53.77 },
+    { date:'Mar 05', trades:172, profit: -65.35 },
+  ];
+
+  const padL   = 40;
+  const padR   = 16;
+  const padT   = 22;
+  const padB   = 34;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const maxVal = Math.max(...days.map(d => Math.abs(d.profit)));
+  const slotW  = chartW / days.length;
+  const barW   = Math.min(36, slotW * 0.48);
+  const zeroY  = padT + chartH * 0.10;
+
+  // Zero line
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(padL, zeroY);
+  ctx.lineTo(W - padR, zeroY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#64748B';
+  ctx.font = '9px Space Grotesk, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('$0', padL - 4, zeroY);
+
+  days.forEach((d, i) => {
+    // Center each bar inside its slot
+    const slotCx = padL + i * slotW + slotW / 2;
+    const bh     = (Math.abs(d.profit) / maxVal) * (chartH * 0.76);
+    const x      = slotCx - barW / 2;
+    const col    = d.profit >= 0 ? '#22C55E' : '#EF4444';
+
+    // Bar fill + stroke
+    ctx.fillStyle = col + '38';
+    ctx.beginPath(); ctx.roundRect(x, zeroY, barW, bh, [0, 0, 5, 5]); ctx.fill();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(x, zeroY, barW, bh, [0, 0, 5, 5]); ctx.stroke();
+
+    // PnL value below bar
+    ctx.fillStyle = col;
+    ctx.font = 'bold 10px Archivo, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(`-$${Math.abs(d.profit).toFixed(0)}`, slotCx, zeroY + bh + 4);
+
+    // Date at bottom
     ctx.fillStyle = '#94A3B8';
     ctx.font = '10px Space Grotesk, sans-serif';
-    ctx.fillText('main', cx, cy+10);
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(d.date, slotCx, H - 2);
 
-    // Legend
-    const legend = document.getElementById('legend-regime');
-    if(legend){
-      legend.innerHTML = regimes.filter(r=>r.count>5).map(r=>
-        `<span class="legend-item"><span class="legend-dot" style="background:${r.color}"></span>${r.name} (${r.count}) ${r.profit>=0?'+':''}$${r.profit.toFixed(0)}</span>`
-      ).join('');
-    }
-  }
-
-  // -- Session Bar Chart (main branch) --
-  const sessCanvas = document.getElementById('chart-sessions');
-  if(sessCanvas){
-    const ctx = sessCanvas.getContext('2d');
-    const W = sessCanvas.width = sessCanvas.offsetWidth;
-    const H = sessCanvas.height = 200;
-
-    const sessions = [
-      { name:'Asia', count:221, profit:49.68, wr:38.0, color:'#38BDF8' },
-      { name:'Europe', count:160, profit:68.81, wr:38.8, color:'#F59E0B' },
-      { name:'US', count:157, profit:112.34, wr:43.9, color:'#22C55E' },
-      { name:'EU-US', count:82, profit:123.09, wr:42.7, color:'#FBBF24' },
-    ];
-    const maxCount = Math.max(...sessions.map(s=>s.count));
-    const padL = 60, padR = 20, padT = 10, padB = 30;
-    const chartW = W - padL - padR;
-    const barH = 28, gap = 12;
-
-    sessions.forEach((s,i)=>{
-      const y = padT + i * (barH + gap);
-      const barW = (s.count / maxCount) * chartW;
-
-      // Label
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '11px Space Grotesk, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(s.name, padL - 8, y + barH/2);
-
-      // Bar bg
-      ctx.fillStyle = '#1E293B';
-      ctx.beginPath();
-      ctx.roundRect(padL, y, chartW, barH, 4);
-      ctx.fill();
-
-      // Bar fill
-      ctx.fillStyle = s.color + '80';
-      ctx.beginPath();
-      ctx.roundRect(padL, y, barW, barH, 4);
-      ctx.fill();
-      ctx.strokeStyle = s.color;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(padL, y, barW, barH, 4);
-      ctx.stroke();
-
-      // Value
-      ctx.fillStyle = '#F8FAFC';
-      ctx.font = 'bold 11px Archivo, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`${s.count} trades`, padL + barW + 6, y + barH/2 - 5);
-      ctx.fillStyle = s.profit >= 0 ? '#22C55E' : '#EF4444';
-      ctx.font = '10px Space Grotesk, sans-serif';
-      ctx.fillText(`+$${Math.abs(s.profit).toFixed(0)}`, padL + barW + 6, y + barH/2 + 8);
-    });
-  }
-
-  // -- Daily PnL Bar Chart --
-  const dailyCanvas = document.getElementById('chart-daily');
-  if(dailyCanvas){
-    const ctx = dailyCanvas.getContext('2d');
-    const W = dailyCanvas.width = dailyCanvas.offsetWidth;
-    const H = dailyCanvas.height = 200;
-
-    const days = [
-      { date:'Mar 02', trades:55, profit:-28.14, wr:36.2 },
-      { date:'Mar 03', trades:116, profit:-36.61, wr:46.1 },
-      { date:'Mar 04', trades:158, profit:-53.77, wr:42.7 },
-      { date:'Mar 05', trades:172, profit:-65.35, wr:41.2 },
-    ];
-
-    const padL = 45, padR = 15, padT = 15, padB = 35;
-    const chartW = W - padL - padR;
-    const chartH = H - padT - padB;
-    const maxVal = Math.max(...days.map(d=>Math.abs(d.profit)));
-    const barW = Math.min(40, (chartW / days.length) * 0.6);
-    const spacing = chartW / days.length;
-
-    // Zero line
-    const zeroY = padT + chartH * 0.15;
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4,4]);
-    ctx.beginPath();
-    ctx.moveTo(padL, zeroY);
-    ctx.lineTo(W - padR, zeroY);
-    ctx.stroke();
-    ctx.setLineDash([]);
+    // Trade count above zero line
     ctx.fillStyle = '#64748B';
     ctx.font = '9px Space Grotesk, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText('$0', padL - 5, zeroY + 3);
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(`${d.trades}t`, slotCx, zeroY - 3);
+  });
+}
 
-    days.forEach((d,i)=>{
-      const x = padL + i * spacing + spacing/2 - barW/2;
-      const barH = (Math.abs(d.profit) / maxVal) * (chartH * 0.75);
-      const y = zeroY;
-      const color = d.profit >= 0 ? '#22C55E' : '#EF4444';
-
-      // Bar
-      ctx.fillStyle = color + '40';
-      ctx.beginPath();
-      ctx.roundRect(x, y, barW, barH, [0,0,4,4]);
-      ctx.fill();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(x, y, barW, barH, [0,0,4,4]);
-      ctx.stroke();
-
-      // Value label
-      ctx.fillStyle = color;
-      ctx.font = 'bold 10px Archivo, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`-$${Math.abs(d.profit).toFixed(0)}`, x + barW/2, y + barH + 14);
-
-      // Date label
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '10px Space Grotesk, sans-serif';
-      ctx.fillText(d.date, x + barW/2, H - 8);
-
-      // Trades count on top
-      ctx.fillStyle = '#64748B';
-      ctx.font = '9px Space Grotesk, sans-serif';
-      ctx.fillText(`${d.trades}t`, x + barW/2, y - 6);
-    });
-  }
+// ── PERFORMANCE CHARTS ─────────────────────────────────────
+function initPerfCharts() {
+  drawRegimeChart();
+  drawSessionChart();
+  drawDailyChart();
 }
 
 // ── SCROLL SPY ─────────────────────────────────────────────
@@ -605,11 +635,19 @@ function toggleSection(wrapId, btnId) {
 
   const isOpen = wrap.classList.toggle('expanded');
   btn.classList.toggle('open', isOpen);
-  btn.querySelector('span') && (btn.querySelector('span').textContent = isOpen ? 'Show Less' : 'Show More');
 
   // Update text node (the button text is a text node after the SVG)
   const textNode = [...btn.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
   if (textNode) textNode.textContent = isOpen ? ' Show Less' : ' Show More';
+
+  // Redraw charts after the performance section expands (container has real width now)
+  if (isOpen && wrapId === 'perf-more-wrap') {
+    setTimeout(() => {
+      drawRegimeChart();
+      drawSessionChart();
+      drawDailyChart();
+    }, 60);
+  }
 }
 
 // ── MAIN ───────────────────────────────────────────────────

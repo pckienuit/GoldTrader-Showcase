@@ -1067,8 +1067,17 @@ table.feature-table tr:hover td { background: rgba(255,255,255,0.02); }
   padding: 1.25rem 1.5rem;
   transition: border-color 0.2s;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .perf-chart-card:hover { border-color: rgba(245,158,11,0.3); }
+
+/* Canvas always fills its card */
+.perf-chart-card canvas {
+  display: block;
+  width: 100%;
+}
 
 .perf-chart-title {
   font-family: 'Archivo', sans-serif;
