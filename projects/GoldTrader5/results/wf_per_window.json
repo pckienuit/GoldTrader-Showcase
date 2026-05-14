@@ -1,0 +1,42 @@
+[
+  {
+    "window": 1,
+    "oos_start": "2025-05-19",
+    "oos_end": "2025-08-08",
+    "oos_trades": 205,
+    "profit_factor": 0.925847693678972,
+    "win_rate": 0.35121951219512193,
+    "max_drawdown": 0.07920881580236955,
+    "adequate": true
+  },
+  {
+    "window": 2,
+    "oos_start": "2025-08-08",
+    "oos_end": "2025-10-27",
+    "oos_trades": 171,
+    "profit_factor": 1.3014148331167863,
+    "win_rate": 0.4093567251461988,
+    "max_drawdown": 0.06994817458695622,
+    "adequate": true
+  },
+  {
+    "window": 3,
+    "oos_start": "2025-10-27",
+    "oos_end": "2026-01-16",
+    "oos_trades": 183,
+    "profit_factor": 1.1584916698461147,
+    "win_rate": 0.34972677595628415,
+    "max_drawdown": 0.09487333908830956,
+    "adequate": true
+  },
+  {
+    "window": 4,
+    "oos_start": "2026-01-16",
+    "oos_end": "2026-04-07",
+    "oos_trades": 107,
+    "profit_factor": 1.0835328300732645,
+    "win_rate": 0.3925233644859813,
+    "max_drawdown": 0.06807284227708636,
+    "adequate": true
+  }
+]

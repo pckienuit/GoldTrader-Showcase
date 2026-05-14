@@ -1,0 +1,329 @@
+Total trades loaded: 419
+Real trades: 411
+Forced closures (NOT_SPECIFIED): 8
+Forced closure total loss: -40.01 USD
+
+======================================================================
+1. OVERALL PERFORMANCE
+======================================================================
+Wins: 172 (41.8%)
+Losses: 178 (43.3%)
+Breakeven: 61 (14.8%)
+Win rate: 49.1%
+Total Profit: 171.16 USD
+Win Total: 963.21 USD
+Loss Total: -791.15 USD
+Avg Win: 5.60 USD
+Avg Loss: -4.44 USD
+Profit Factor: 1.22
+
+======================================================================
+2. PERFORMANCE BY TRADE TYPE
+======================================================================
+
+GRID: 150 trades
+  W/L/BE: 63/56/31 | Win rate: 52.9%
+  Profit: 29.82 USD | Avg Win: 3.40
+  Avg Loss: -3.28
+  Profit Factor: 1.17
+  Avg Volume: 0.021
+
+TREND_FOLLOW: 241 trades
+  W/L/BE: 103/115/23 | Win rate: 47.2%
+  Profit: 159.53 USD | Avg Win: 7.10
+  Avg Loss: -4.97
+  Profit Factor: 1.28
+  Avg Volume: 0.032
+
+OTHER: 20 trades
+  W/L/BE: 6/7/7 | Win rate: 46.2%
+  Profit: -18.19 USD | Avg Win: 2.90
+  Avg Loss: -5.06
+  Profit Factor: 0.49
+  Avg Volume: 0.027
+
+======================================================================
+3. PERFORMANCE BY REGIME
+======================================================================
+
+SIDEWAYS: 8 trades (1.9%)
+  W/L/BE: 3/5/0 | Win rate: 37.5%
+  Profit: -6.54 USD
+  Avg Win: 4.73 USD
+  Avg Loss: -4.15 USD
+  Profit Factor: 0.68
+
+MILD_TREND: 2 trades (0.5%)
+  W/L/BE: 1/1/0 | Win rate: 50.0%
+  Profit: 7.77 USD
+  Avg Win: 9.60 USD
+  Avg Loss: -1.83 USD
+  Profit Factor: 5.25
+
+TRENDING: 235 trades (57.2%)
+  W/L/BE: 104/110/21 | Win rate: 48.6%
+  Profit: 169.22 USD
+  Avg Win: 7.03 USD
+  Avg Loss: -5.12 USD
+  Profit Factor: 1.30
+
+STRONG_TREND: 9 trades (2.2%)
+  W/L/BE: 1/5/3 | Win rate: 16.7%
+  Profit: -6.58 USD
+  Avg Win: 2.51 USD
+  Avg Loss: -1.84 USD
+  Profit Factor: 0.27
+
+PENDING_BREAKOUT: 157 trades (38.2%)
+  W/L/BE: 63/57/37 | Win rate: 52.5%
+  Profit: 7.29 USD
+  Avg Win: 3.26 USD
+  Avg Loss: -3.45 USD
+  Profit Factor: 1.05
+
+======================================================================
+4. SL DISTANCE ANALYSIS (ATR Clamp Proxy)
+======================================================================
+
+Trades with valid SL: 181
+
+  Very Tight (0-50): 39 trades | WR: 0%
+    Avg SL dist: 25 pips | Profit: -33.83 USD
+
+  Tight (50-100): 34 trades | WR: 0%
+    Avg SL dist: 73 pips | Profit: -103.53 USD
+
+  Normal (100-200): 47 trades | WR: 0%
+    Avg SL dist: 150 pips | Profit: -225.00 USD
+
+  Wide (200-300): 52 trades | WR: 0%
+    Avg SL dist: 225 pips | Profit: -348.67 USD
+
+  Very Wide (300+): 9 trades | WR: 0%
+    Avg SL dist: 442 pips | Profit: -50.79 USD
+
+======================================================================
+5. VOLUME ANALYSIS
+======================================================================
+
+GRID:
+  Vol=0.01: 65 trades | WR: 62% | Profit: 38.10 USD
+  Vol=0.02: 61 trades | WR: 58% | Profit: 66.87 USD
+  Vol=0.03: 8 trades | WR: 14% | Profit: -16.83 USD
+  Vol=0.04: 5 trades | WR: 80% | Profit: 15.35 USD
+  Vol=0.06+: 11 trades | WR: 0% | Profit: -73.67 USD
+
+TREND_FOLLOW:
+  Vol=0.01: 72 trades | WR: 48% | Profit: 49.37 USD
+  Vol=0.02: 5 trades | WR: 20% | Profit: -7.35 USD
+  Vol=0.03: 65 trades | WR: 48% | Profit: 99.63 USD
+  Vol=0.04: 25 trades | WR: 36% | Profit: -50.21 USD
+  Vol=0.05: 56 trades | WR: 52% | Profit: 66.56 USD
+  Vol=0.06+: 18 trades | WR: 50% | Profit: 1.54 USD
+
+======================================================================
+6. CONSECUTIVE LOSS STREAKS (>=3)
+======================================================================
+
+  Streak #1: 3 losses | Loss: -12.61 USD
+    Regimes: {'PENDING_BREAKOUT'}
+    Types: {'GRID'}
+    Sessions: {'EUROPE'}
+    Avg Volume: 0.023
+    Period: 2026-02-12T12:06 to 2026-02-12T12:15
+
+  Streak #2: 3 losses | Loss: -26.98 USD
+    Regimes: {'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'EUROPE'}
+    Avg Volume: 0.037
+    Period: 2026-02-13T10:04 to 2026-02-13T10:47
+
+  Streak #3: 4 losses | Loss: -20.07 USD
+    Regimes: {'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'US', 'ASIA'}
+    Avg Volume: 0.028
+    Period: 2026-02-13T21:35 to 2026-02-16T00:38
+
+  Streak #4: 4 losses | Loss: -3.58 USD
+    Regimes: {'STRONG_TREND', 'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'ASIA'}
+    Avg Volume: 0.030
+    Period: 2026-02-16T02:27 to 2026-02-16T04:38
+
+  Streak #5: 5 losses | Loss: -7.85 USD
+    Regimes: {'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'ASIA', 'US', 'EU-US OVERLAP'}
+    Avg Volume: 0.010
+    Period: 2026-02-20T16:48 to 2026-02-23T05:23
+
+  Streak #6: 3 losses | Loss: -3.59 USD
+    Regimes: {'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'ASIA', 'EUROPE'}
+    Avg Volume: 0.010
+    Period: 2026-02-23T05:38 to 2026-02-23T08:31
+
+  Streak #7: 3 losses | Loss: -5.83 USD
+    Regimes: {'TRENDING'}
+    Types: {'TREND_FOLLOW'}
+    Sessions: {'ASIA'}
+    Avg Volume: 0.010
+    Period: 2026-02-24T04:16 to 2026-02-24T07:15
+
+  Streak #8: 3 losses | Loss: -6.10 USD
+    Regimes: {'TRENDING'}
+    Types: {'TREND_FOLLOW'}
+    Sessions: {'EUROPE', 'EU-US OVERLAP'}
+    Avg Volume: 0.010
+    Period: 2026-02-24T12:52 to 2026-02-24T13:52
+
+  Streak #9: 5 losses | Loss: -5.15 USD
+    Regimes: {'SIDEWAYS', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'ASIA', 'EUROPE', 'EU-US OVERLAP'}
+    Avg Volume: 0.010
+    Period: 2026-02-25T07:59 to 2026-02-25T14:33
+
+  Streak #10: 4 losses | Loss: -18.37 USD
+    Regimes: {'TRENDING'}
+    Types: {'TREND_FOLLOW'}
+    Sessions: {'ASIA'}
+    Avg Volume: 0.030
+    Period: 2026-02-26T01:18 to 2026-02-26T04:19
+
+  Streak #11: 3 losses | Loss: -12.47 USD
+    Regimes: {'TRENDING'}
+    Types: {'TREND_FOLLOW'}
+    Sessions: {'EUROPE'}
+    Avg Volume: 0.030
+    Period: 2026-02-26T09:26 to 2026-02-26T11:04
+
+  Streak #12: 4 losses | Loss: -12.71 USD
+    Regimes: {'SIDEWAYS', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'EUROPE', 'EU-US OVERLAP'}
+    Avg Volume: 0.030
+    Period: 2026-02-26T11:58 to 2026-02-26T13:41
+
+  Streak #13: 5 losses | Loss: -16.32 USD
+    Regimes: {'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'OTHER', 'TREND_FOLLOW'}
+    Sessions: {'US', 'EU-US OVERLAP'}
+    Avg Volume: 0.034
+    Period: 2026-02-26T14:35 to 2026-02-26T17:47
+
+  Streak #14: 3 losses | Loss: -19.10 USD
+    Regimes: {'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'ASIA'}
+    Avg Volume: 0.050
+    Period: 2026-02-27T04:51 to 2026-02-27T06:25
+
+  Streak #15: 3 losses | Loss: -27.66 USD
+    Regimes: {'TRENDING'}
+    Types: {'TREND_FOLLOW'}
+    Sessions: {'EU-US OVERLAP'}
+    Avg Volume: 0.033
+    Period: 2026-02-27T13:12 to 2026-03-05T13:44
+
+  Streak #16: 3 losses | Loss: -41.42 USD
+    Regimes: {'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'ASIA'}
+    Avg Volume: 0.070
+    Period: 2026-03-06T02:01 to 2026-03-06T05:21
+
+  Streak #17: 3 losses | Loss: -39.91 USD
+    Regimes: {'TRENDING'}
+    Types: {'TREND_FOLLOW'}
+    Sessions: {'EUROPE', 'EU-US OVERLAP'}
+    Avg Volume: 0.053
+    Period: 2026-03-06T10:07 to 2026-03-06T15:27
+
+  Streak #18: 7 losses | Loss: -42.28 USD
+    Regimes: {'STRONG_TREND', 'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'OTHER', 'TREND_FOLLOW'}
+    Sessions: {'US', 'ASIA'}
+    Avg Volume: 0.073
+    Period: 2026-03-06T19:15 to 2026-03-09T05:19
+
+  Streak #19: 5 losses | Loss: -38.91 USD
+    Regimes: {'TRENDING'}
+    Types: {'TREND_FOLLOW'}
+    Sessions: {'ASIA', 'EUROPE'}
+    Avg Volume: 0.040
+    Period: 2026-03-09T07:19 to 2026-03-10T00:32
+
+  Streak #20: 3 losses | Loss: -22.37 USD
+    Regimes: {'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'US', 'EU-US OVERLAP'}
+    Avg Volume: 0.047
+    Period: 2026-03-10T15:47 to 2026-03-10T17:36
+
+  Streak #21: 5 losses | Loss: -24.30 USD
+    Regimes: {'SIDEWAYS', 'PENDING_BREAKOUT', 'TRENDING'}
+    Types: {'GRID', 'TREND_FOLLOW'}
+    Sessions: {'US', 'ASIA'}
+    Avg Volume: 0.066
+    Period: 2026-03-10T18:04 to 2026-03-11T01:06
+
+======================================================================
+7. MFE/MAE ANALYSIS (Entry Quality)
+======================================================================
+
+WIN (172 trades):
+  Avg MFE: 338.7 pips
+  Avg MAE: -65.6 pips
+
+LOSS (107 trades):
+  Avg MFE: 53.0 pips
+  Avg MAE: -89.0 pips
+
+======================================================================
+8. PERFORMANCE OVER TIME (Weekly)
+======================================================================
+  2026-W07: 149 trades | WR: 61% | Profit: 135.99 USD
+  2026-W08: 56 trades | WR: 49% | Profit: 37.43 USD
+  2026-W09: 147 trades | WR: 45% | Profit: 130.91 USD
+  2026-W10: 23 trades | WR: 45% | Profit: -12.02 USD
+  2026-W11: 36 trades | WR: 25% | Profit: -121.14 USD
+
+======================================================================
+9. ATR CLAMP EVIDENCE (SL/TP Distances)
+======================================================================
+
+TREND_FOLLOW SL distances:
+  Min: 2 pips | Max: 303 pips | Avg: 159 pips
+
+GRID SL distances:
+  Min: 1 pips | Max: 754 pips | Avg: 131 pips
+
+GRID TP distances:
+  Min: 140 pips | Max: 1626 pips | Avg: 697 pips
+
+======================================================================
+10. CONCLUSION
+======================================================================
+
+The ATR clamp range [0.10, 15.0] USD:
+- Gold M5 ATR-14 typically ranges 1.0 - 10.0 USD
+- Lower bound (0.10) is extremely unlikely to trigger  
+- Upper bound (15.0) would only trigger in extreme volatility
+
+Based on data analysis, the PRIMARY issues are NOT from ATR clamping,
+but from:
+1. REGIME MISCLASSIFICATION - Bot trades TRENDING strategy during 
+   choppy/consolidating markets
+2. HIGH VOLUME in GRID trades - Higher lot sizes amplify losses
+3. TREND_FOLLOW WHIPSAW - Multiple rapid TF entries/exits in 
+   transitional market conditions
+4. PENDING_BREAKOUT dominance - Most grid trades happen during 
+   PENDING_BREAKOUT regime (volatile conditions for grid strategy)
+
+The SL/TP distances show NORMAL ATR-derived values (not clamped to extremes).
+

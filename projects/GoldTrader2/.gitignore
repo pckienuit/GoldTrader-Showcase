@@ -1,0 +1,57 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+.env/
+env/
+dashboard/.env
+dashboard/.env.local
+dashboard/node_modules
+
+# Dashboard build output
+dashboard/dist
+dashboard/build
+
+# IDE / editor
+.vscode/
+.idea/
+*.code-workspace
+
+# Test & coverage artifacts
+.pytest_cache/
+htmlcov/
+.coverage*
+.tox/
+
+
+# Models and checkpoints (generated)
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.onnx
+models/**/*.h5
+models/**/*.ckpt
+models/**/*.bin
+models/**/*.json
+
+# Data exports / reports
+backtest_equity.csv
+backtest_trades.csv
+live_trade_history.csv
+performance_tracking.csv
+*.zip
+
+# Test files (can be regenerated)
+test_*.py
+check_*.py
+
+# Config with credentials (create config_local.py for your own settings)
+config_local.py
+
+# OS junk
+.DS_Store
+Thumbs.db

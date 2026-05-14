@@ -1,0 +1,21 @@
+# Ignore Python files and dependencies - This is a JavaScript/TypeScript project
+*.py
+*.pyc
+__pycache__/
+.venv/
+venv/
+*.pkl
+*.joblib
+requirements.txt
+pyproject.toml
+
+# Ignore logs and data
+logs/
+data/
+models/
+
+# Ignore test files
+test_*.py
+check_*.py
+
+# Keep only dashboard files

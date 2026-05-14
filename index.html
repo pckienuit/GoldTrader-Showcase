@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldTrader Series | Algorithmic Trading Showcase</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 1. Hero Section -->
+    <section id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">Gold<span class="text-gold">Trader</span> Series</h1>
+            <p class="hero-subtitle">Adaptive Algorithmic Trading System for XAUUSD</p>
+            
+            <div class="stats-ribbon">
+                <div class="stat-item">
+                    <span class="stat-value">6</span>
+                    <span class="stat-label">Versions</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">136+</span>
+                    <span class="stat-label">Commits</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">700KB+</span>
+                    <span class="stat-label">Codebase</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">15+</span>
+                    <span class="stat-label">Modules</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Abstract Section -->
+    <section id="abstract" class="container">
+        <h2 class="section-title">Abstract</h2>
+        <div class="abstract-content">
+            <p><strong>GoldTrader</strong> is a series of advanced algorithmic trading systems developed specifically for the XAUUSD (Gold) market on MetaTrader 5. Built progressively across 6 versions, the project demonstrates an evolution from simple dual-bot strategies to highly sophisticated, ML-driven adaptive systems.</p>
+            <p>Unlike standard static algorithms, the flagship <strong>GoldTrader2</strong> implements a 5-state market regime classification powered by Machine Learning (RandomForest/XGBoost). This allows the system to dynamically adapt its grid spacing, trailing stops, and risk parameters based on real-time volatility and momentum.</p>
+            <p>The system features production-grade risk management with over 12 protective layers, including an online learning engine, anomaly detection, and cloud-based real-time monitoring via Supabase.</p>
+        </div>
+    </section>
+
+    <!-- 3. Evolution Timeline -->
+    <section id="timeline" class="container">
+        <h2 class="section-title">System Evolution</h2>
+        <div class="timeline">
+            
+            <!-- V1 -->
+            <div class="timeline-item left">
+                <div class="timeline-card">
+                    <div class="timeline-date">Jan 2026</div>
+                    <span class="badge badge-flagship">Origin</span>
+                    <h3 class="timeline-title">GoldTraderBot (v1)</h3>
+                    <ul class="timeline-features">
+                        <li>Dual-Strategy: M5 Trend Following + M1 Grid</li>
+                        <li>Basic MT5 Integration</li>
+                        <li>Monolithic Architecture</li>
+                    </ul>
+                    <a href="https://github.com/pckienuit/GoldTraderBot" target="_blank" class="btn">View Source</a>
+                </div>
+            </div>
+
+            <!-- V2 -->
+            <div class="timeline-item right">
+                <div class="timeline-card" style="border-color: var(--accent-gold); box-shadow: 0 0 15px rgba(212, 168, 67, 0.2);">
+                    <div class="timeline-date">Mar 2026</div>
+                    <span class="badge badge-flagship">⭐ Flagship / Production</span>
+                    <h3 class="timeline-title">GoldTrader2</h3>
+                    <ul class="timeline-features">
+                        <li><strong>ML Regime Detection</strong> (5 market states)</li>
+                        <li><strong>Adaptive Grid</strong> with Smart Gap (Z-Score)</li>
+                        <li><strong>Online Learning Engine</strong></li>
+                        <li>Real-time Cloud Monitoring (Supabase)</li>
+                    </ul>
+                    <a href="https://github.com/pckienuit/GoldTrader2" target="_blank" class="btn">View Source</a>
+                </div>
+            </div>
+
+            <!-- V3 -->
+            <div class="timeline-item left">
+                <div class="timeline-card experimental">
+                    <div class="timeline-date">Mar 2026</div>
+                    <span class="badge badge-experimental">Experimental</span>
+                    <h3 class="timeline-title">GoldTrader3</h3>
+                    <ul class="timeline-features">
+                        <li>Deep OOP Refactoring</li>
+                        <li>Structural optimization of v1/v2</li>
+                    </ul>
+                    <a href="https://github.com/pckienuit/GoldTrader3" target="_blank" class="btn">View Source</a>
+                </div>
+            </div>
+
+            <!-- V4 -->
+            <div class="timeline-item right">
+                <div class="timeline-card experimental">
+                    <div class="timeline-date">Mar 2026</div>
+                    <span class="badge badge-experimental">Experimental</span>
+                    <h3 class="timeline-title">GoldTrader4</h3>
+                    <ul class="timeline-features">
+                        <li>Introduction of Fuzzy Logic</li>
+                        <li>Quant Math Integration</li>
+                    </ul>
+                    <a href="https://github.com/pckienuit/GoldTrader4" target="_blank" class="btn">View Source</a>
+                </div>
+            </div>
+
+            <!-- V5 -->
+            <div class="timeline-item left">
+                <div class="timeline-card">
+                    <div class="timeline-date">Apr 2026</div>
+                    <span class="badge badge-research">Advanced</span>
+                    <h3 class="timeline-title">GoldTrader5</h3>
+                    <ul class="timeline-features">
+                        <li><strong>State Machine Architecture</strong></li>
+                        <li><strong>Fuzzy Brain</strong> Decision Logic</li>
+                        <li>Cluster Engine Implementation</li>
+                    </ul>
+                    <a href="https://github.com/pckienuit/GoldTrader5" target="_blank" class="btn">View Source</a>
+                </div>
+            </div>
+
+            <!-- V6 -->
+            <div class="timeline-item right">
+                <div class="timeline-card">
+                    <div class="timeline-date">May 2026</div>
+                    <span class="badge badge-research">Latest Research</span>
+                    <h3 class="timeline-title">GoldTrader6</h3>
+                    <ul class="timeline-features">
+                        <li><strong>ANFIS Risk Module</strong></li>
+                        <li>Advanced Indicator Engine</li>
+                        <li>Refined Fuzzy Trading System</li>
+                    </ul>
+                    <a href="https://github.com/pckienuit/GoldTrader6" target="_blank" class="btn">View Source</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. Deep Dive GoldTrader2 -->
+    <section id="deep-dive" class="container">
+        <h2 class="section-title">Flagship Architecture: GoldTrader2</h2>
+        <div class="architecture-grid">
+            <div class="arch-visual">
+                <div class="arch-layer core">
+                    <div class="arch-title">Core Trading Logic</div>
+                    <div class="arch-desc">Strategy Manager, Grid Engine, Position Tracking</div>
+                </div>
+                <div class="arch-layer ml">
+                    <div class="arch-title">Intelligence Layer</div>
+                    <div class="arch-desc">ML Volatility Prediction, 5-State Regime Detection</div>
+                </div>
+                <div class="arch-layer risk">
+                    <div class="arch-title">Risk Management</div>
+                    <div class="arch-desc">Online Learning, Equity Stop, De-leverage Tiers</div>
+                </div>
+                <div class="arch-layer">
+                    <div class="arch-title">Execution & Data</div>
+                    <div class="arch-desc">MT5 Bridge, Data Feed, Supabase Cloud Logger</div>
+                </div>
+            </div>
+            
+            <div class="module-list">
+                <div class="module-card">
+                    <h4>ml_regime.py</h4>
+                    <p>Uses Random Forest / LightGBM to predict ATR and classify market into 5 regimes: SIDEWAYS, MILD_TREND, TRENDING, STRONG_TREND, PENDING_BREAKOUT.</p>
+                </div>
+                <div class="module-card">
+                    <h4>learning_engine.py</h4>
+                    <p>Continuously analyzes MFE/MAE to auto-tune stop losses and trailing triggers without manual intervention.</p>
+                </div>
+                <div class="module-card">
+                    <h4>strategy_logic.py</h4>
+                    <p>Implements adaptive grid spacing based on Z-Score (Smart Gap) to prevent entering during sudden price drops.</p>
+                </div>
+                <div class="module-card">
+                    <h4>cloud_reporter.py</h4>
+                    <p>Streams live trading state, metrics, and errors to a Supabase backend for real-time mobile dashboard monitoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Feature Matrix -->
+    <section id="matrix" class="container">
+        <h2 class="section-title">Feature Comparison</h2>
+        <div class="matrix-container">
+            <table class="feature-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Bot (v1)</th>
+                        <th>v2 (Flagship)</th>
+                        <th>v3</th>
+                        <th>v4</th>
+                        <th>v5</th>
+                        <th>v6</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Architecture</td>
+                        <td>Monolithic</td>
+                        <td class="text-gold">Modular</td>
+                        <td>OOP</td>
+                        <td>OOP</td>
+                        <td>State Machine</td>
+                        <td>State Machine</td>
+                    </tr>
+                    <tr>
+                        <td>Market Regime Detection</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-yes">✅ ML-based</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-partial">⚠️ Basic</td>
+                        <td class="icon-partial">⚠️ Basic</td>
+                    </tr>
+                    <tr>
+                        <td>Volatility Prediction</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-yes">✅ Random Forest</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-no">❌</td>
+                    </tr>
+                    <tr>
+                        <td>Fuzzy Logic / ANFIS</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-yes">✅</td>
+                        <td class="icon-yes">✅</td>
+                        <td class="icon-yes">✅ ANFIS</td>
+                    </tr>
+                    <tr>
+                        <td>Online Learning</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-yes">✅ MFE/MAE</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-no">❌</td>
+                        <td class="icon-partial">⚠️ Adaptive</td>
+                        <td class="icon-partial">⚠️ Adaptive</td>
+                    </tr>
+                    <tr>
+                        <td>Risk Management</td>
+                        <td class="icon-partial">⚠️ Basic</td>
+                        <td class="icon-yes">✅ 12+ Layers</td>
+                        <td class="icon-partial">⚠️ Basic</td>
+                        <td class="icon-partial">⚠️ Basic</td>
+                        <td class="icon-yes">✅ Advanced</td>
+                        <td class="icon-yes">✅ Advanced</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 6. Technical Highlights -->
+    <section id="highlights" class="container">
+        <h2 class="section-title">Technical Innovations</h2>
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <div class="highlight-icon">🧠</div>
+                <h3>ML Regime Detection</h3>
+                <p class="text-muted">Extracts 9 features (RSI momentum, price vs EMA, time encoding) to predict 2-hour ahead ATR, dynamically mapping the market into 5 distinct operational states.</p>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-icon">📊</div>
+                <h3>Smart Gap Grid</h3>
+                <p class="text-muted">Unlike static grids, the system expands grid spacing dynamically based on Z-Scores, preventing "knife-catching" during sudden market dumps.</p>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-icon">🛡️</div>
+                <h3>Multi-Layer Risk</h3>
+                <p class="text-muted">Incorporates a Model Drift kill switch, daily loss limits, adaptive session-based scaling, and auto-pausing during detected dangerous trading hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PLUTUS Compliance Assessment -->
+    <section id="compliance" class="container">
+        <h2 class="section-title">PLUTUS Standard Compliance</h2>
+        <div class="compliance-container">
+            <div class="chart-wrapper">
+                <canvas id="radar-chart" width="400" height="350" style="width: 100%; height: 100%;"></canvas>
+            </div>
+            <div class="compliance-text">
+                <h3>Estimated Compliance Score: <span class="text-gold">~70% (Gold Badge)</span></h3>
+                <p class="text-muted" style="margin-bottom: 1rem;">GoldTrader was evaluated against the 7 open-source standards of the ALGOTRADE PLUTUS guidelines.</p>
+                
+                <h4>Strengths</h4>
+                <ul>
+                    <li><strong>Paper/Live Trading:</strong> Fully implemented live execution via MT5 with robust cloud logging.</li>
+                    <li><strong>Optimization:</strong> Integrates sophisticated ADX/ATR optimizers and online learning.</li>
+                    <li><strong>Coding Standards:</strong> Highly modular, typed, and well-structured.</li>
+                </ul>
+                
+                <h4 style="margin-top: 1.5rem;">Areas for Standardization</h4>
+                <p class="text-muted">To reach 90%+ compliance, the project requires formalized LaTeX backtest reports, out-of-sample segregation, and standard performance metrics (Sharpe/Sortino).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Repository Links -->
+    <section id="repositories" class="container">
+        <h2 class="section-title">Source Repositories</h2>
+        <div class="repo-grid">
+            
+            <div class="repo-card">
+                <div class="repo-header">
+                    <span class="repo-name">GoldTrader2</span>
+                    <span class="badge badge-flagship" style="margin:0;">Flagship</span>
+                </div>
+                <p class="repo-desc">Production-grade ML-driven grid and trend following system.</p>
+                <div class="repo-meta">
+                    <span>136 Commits</span>
+                    <span>Mar 2026</span>
+                </div>
+                <a href="https://github.com/pckienuit/GoldTrader2" target="_blank" class="btn">View on GitHub</a>
+            </div>
+
+            <div class="repo-card">
+                <div class="repo-header">
+                    <span class="repo-name">GoldTrader5</span>
+                    <span class="badge badge-research" style="margin:0;">Advanced</span>
+                </div>
+                <p class="repo-desc">State machine architecture with fuzzy logic decision core.</p>
+                <div class="repo-meta">
+                    <span>10 Commits</span>
+                    <span>Apr 2026</span>
+                </div>
+                <a href="https://github.com/pckienuit/GoldTrader5" target="_blank" class="btn">View on GitHub</a>
+            </div>
+
+            <div class="repo-card">
+                <div class="repo-header">
+                    <span class="repo-name">GoldTrader6</span>
+                    <span class="badge badge-research" style="margin:0;">Research</span>
+                </div>
+                <p class="repo-desc">Latest research implementing ANFIS risk modules.</p>
+                <div class="repo-meta">
+                    <span>8 Commits</span>
+                    <span>May 2026</span>
+                </div>
+                <a href="https://github.com/pckienuit/GoldTrader6" target="_blank" class="btn">View on GitHub</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer>
+        <p>Built by <strong>Phan Chi Kien</strong> for ALGOTRADE Internship Application</p>
+        <p><a href="https://github.com/pckienuit" target="_blank">github.com/pckienuit</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

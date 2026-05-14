@@ -1,0 +1,9 @@
+# Core Data & Math
+numpy
+pandas
+
+# Technical Analysis & Econometrics
+arch      # For GARCH(1,1) volatility forecasting
+
+# Execution & Data (Windows Only)
+MetaTrader5  # For live trading and MT5 data fetching

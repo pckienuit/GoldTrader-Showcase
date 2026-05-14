@@ -1,0 +1,15 @@
+"""
+LOCAL CONFIGURATION TEMPLATE
+Copy this file to config_local.py and fill in your MT5 credentials
+
+This file is ignored by git to keep your credentials safe.
+"""
+
+# MT5 Account Credentials
+MT5_LOGIN = 0  # Your MT5 account number (e.g., 12345678)
+MT5_PASSWORD = ""  # Your MT5 password
+MT5_SERVER = ""  # Your broker server (e.g., "Exness-MT5Trial6")
+
+# Optional: Override other settings for your account
+# INITIAL_BALANCE = 10000.0
+# BASE_RISK_PERCENT = 0.5

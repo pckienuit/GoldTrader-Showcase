@@ -1,0 +1,29 @@
+{
+  "total_trades": 4,
+  "wins": 1,
+  "losses": 3,
+  "breakeven": 0,
+  "total_profit_usd": -9.519999999999998,
+  "total_profit_pips": -36.49999999997817,
+  "max_win_usd": 5.1,
+  "max_loss_usd": -11.54,
+  "consecutive_wins": 0,
+  "consecutive_losses": 0,
+  "max_consecutive_wins": 1,
+  "max_consecutive_losses": 3,
+  "current_streak_type": "LOSS",
+  "current_streak_count": 3,
+  "grid_trades": {
+    "count": 0,
+    "wins": 0,
+    "profit_usd": 0.0
+  },
+  "tf_trades": {
+    "count": 0,
+    "wins": 0,
+    "profit_usd": 0.0
+  },
+  "last_updated": "2026-01-22T08:54:08.872440",
+  "first_trade_date": "2026-01-22T08:51:54.013749",
+  "last_trade_date": "2026-01-22T08:54:08.856788"
+}

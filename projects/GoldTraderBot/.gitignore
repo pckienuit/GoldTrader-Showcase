@@ -1,0 +1,5 @@
+pass.txt
+*.log
+__pycache__
+*.csv
+*.json

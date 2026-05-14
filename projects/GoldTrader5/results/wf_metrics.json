@@ -1,0 +1,20 @@
+{
+  "total_trades": 666,
+  "winning_trades": 248,
+  "losing_trades": 418,
+  "win_rate": 0.37237237237237236,
+  "gross_profit": 22216.31,
+  "gross_loss": 19348.05,
+  "net_profit": 2868.260000000002,
+  "profit_factor": 1.1482454304180525,
+  "max_drawdown": 0.12391298762716105,
+  "avg_win": 89.58189516129033,
+  "avg_loss": 46.287200956937795,
+  "avg_trade": 4.3066966966967,
+  "expectancy": 4.306696696696704,
+  "sharpe": 0.9264899054436867,
+  "max_consecutive_losses": 12,
+  "passes_pf": true,
+  "passes_wr": true,
+  "passes_dd": true
+}

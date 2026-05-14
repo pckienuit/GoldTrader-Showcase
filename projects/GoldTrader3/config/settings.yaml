@@ -1,0 +1,67 @@
+mt5:
+    symbol: "XAUUSDm"
+    timeframes: ["M1", "M5"]
+    magic_number: 303030
+    broker: "Exness"
+    account_type: "Trial"
+    # Credentials — bot sẽ tự login khi start, terminal không cần mở trước.
+    login: 433266499
+    password: "Kpc@159753"
+    server: "Exness-MT5Trial7"
+
+risk:
+    max_risk_per_trade_pct: 1.0
+    max_daily_drawdown_pct: 5.0
+    max_total_drawdown_pct: 20.0
+    max_concurrent_trades: 5
+    initial_balance: 2000
+
+sl_tp:
+    atr_sl_multiplier: 1.5
+    atr_tp_multiplier: 2.5
+    trailing_stop_atr_multiplier: 1.0
+    breakeven_trigger_atr: 1.0
+    min_rr_ratio: 1.0
+
+strategies:
+    dual_momentum:
+        enabled: true
+        timeframe: "M5"
+        ema_fast: 9
+        ema_slow: 50
+        rsi_period: 14
+        rsi_overbought_pct: 70
+        rsi_oversold_pct: 30
+        stoch_k: 14
+        stoch_d: 3
+        pullback_ema_distance_atr: 0.3
+
+    hf_scalping:
+        enabled: true
+        timeframe: "M1"
+        ema_fast: 14
+        ema_slow: 28
+        atr_period: 14
+        sl_atr_multiplier: 1.2
+        tp_atr_multiplier: 1.8
+        min_atr_filter_pct: 0.05
+
+    range_fade:
+        enabled: true
+        timeframe: "M5"
+        lookback_bars: 60
+        vwap_period: 60
+        bb_period: 20
+        bb_std: 2.0
+        resistance_touch_count: 2
+        support_touch_count: 2
+        session_filter: ["ASIA", "EARLY_EU"]
+
+    grid_trading:
+        enabled: true
+        grid_spacing_atr: 0.5
+        max_grid_levels: 8
+        lot_per_level_pct: 0.5
+        take_profit_atr: 0.3
+        max_drawdown_close_pct: 5
+        require_sideway: true

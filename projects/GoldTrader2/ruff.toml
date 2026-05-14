@@ -1,0 +1,9 @@
+line-length = 100
+select = [
+  "E", "F", "W", # pycodestyle/pyflakes
+  "B",              # bugbear
+  "I",              # import sorting
+]
+ignore = [
+  "E203", # whitespace before ':' (black compatibility)
+]

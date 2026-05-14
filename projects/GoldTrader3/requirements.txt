@@ -1,0 +1,12 @@
+MetaTrader5
+pandas
+numpy
+scipy
+networkx
+scikit-fuzzy
+pyyaml
+pydantic
+loguru
+pytest
+pytest-cov
+schedule

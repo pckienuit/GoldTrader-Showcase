@@ -1,0 +1,34 @@
+# GoldTrader2 - Vercel Deployment (JavaScript/TypeScript only)
+
+# Ignore all Python-related files
+*.py
+*.pyc
+__pycache__/
+.venv/
+venv/
+env/
+*.pkl
+*.joblib
+*.h5
+*.ckpt
+requirements.txt
+pyproject.toml
+ruff.toml
+
+# Ignore logs and data
+logs/
+data/
+models/
+
+# Ignore Python scripts
+*.py
+
+# Ignore documentation (to reduce build size)
+*.md
+!dashboard/README.md
+
+# Ignore test files
+test_*.py
+check_*.py
+analyze_*.py
+backtester_*.py

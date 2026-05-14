@@ -1,0 +1,4 @@
+rule_ranging: 0.5
+rule_strong_trend: 0.5
+rule_volatile: 0.5
+rule_weak_trend: 0.5
