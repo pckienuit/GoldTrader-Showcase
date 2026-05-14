@@ -1,211 +1,166 @@
-// Wait for DOM to load
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // 1. Particle Background Animation for Hero
-    const canvas = document.getElementById('hero-canvas');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-        
-        let particles = [];
-        
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            initParticles();
-        });
-        
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.size = Math.random() * 2 + 0.1;
-                this.speedX = Math.random() * 1 - 0.5;
-                this.speedY = Math.random() * 1 - 0.5;
-                this.color = `rgba(212, 168, 67, ${Math.random() * 0.5 + 0.1})`; // Gold
-            }
-            
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                
-                if (this.size > 0.2) this.size -= 0.01;
-                
-                if (this.x < 0 || this.x > width) this.speedX *= -1;
-                if (this.y < 0 || this.y > height) this.speedY *= -1;
-            }
-            
-            draw() {
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-        
-        function initParticles() {
-            particles = [];
-            const particleCount = Math.min(Math.floor(window.innerWidth / 10), 100);
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
-        }
-        
-        function animateParticles() {
-            ctx.clearRect(0, 0, width, height);
-            
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                
-                // Draw connecting lines
-                for (let j = i; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    
-                    if (distance < 100) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(212, 168, 67, ${0.1 - distance/1000})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateParticles);
-        }
-        
-        initParticles();
-        animateParticles();
+
+  // 1. Gold particle canvas
+  const canvas = document.getElementById('hero-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+    const particles = [];
+
+    const resize = () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; };
+    window.addEventListener('resize', resize);
+
+    for (let i = 0; i < 80; i++) {
+      particles.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.5 + 0.3,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.4,
+        a: Math.random() * 0.5 + 0.1,
+      });
     }
-    
-    // 2. Simple Radar Chart Implementation using Canvas
-    const radarCanvas = document.getElementById('radar-chart');
-    if (radarCanvas) {
-        const ctx = radarCanvas.getContext('2d');
-        const centerX = radarCanvas.width / 2;
-        const centerY = radarCanvas.height / 2;
-        const radius = Math.min(centerX, centerY) - 40;
-        
-        const data = [
-            { label: 'Documentation', value: 0.5 },
-            { label: 'Coding', value: 0.7 },
-            { label: 'Data', value: 0.4 },
-            { label: 'Abstraction', value: 0.6 },
-            { label: 'Backtesting', value: 0.7 },
-            { label: 'Optimization', value: 0.8 },
-            { label: 'Paper Trading', value: 0.9 }
-        ];
-        
-        const numPoints = data.length;
-        const angleStep = (Math.PI * 2) / numPoints;
-        
-        function drawRadar() {
-            // Draw background grid
-            ctx.strokeStyle = '#374151'; // border-color
-            ctx.lineWidth = 1;
-            
-            for (let i = 1; i <= 5; i++) {
-                const r = (radius / 5) * i;
-                ctx.beginPath();
-                for (let j = 0; j <= numPoints; j++) {
-                    const angle = j * angleStep - Math.PI / 2;
-                    const x = centerX + Math.cos(angle) * r;
-                    const y = centerY + Math.sin(angle) * r;
-                    if (j === 0) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
-                }
-                ctx.stroke();
-            }
-            
-            // Draw axes and labels
-            ctx.fillStyle = '#9ca3af'; // text-muted
-            ctx.font = '12px JetBrains Mono';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            
-            for (let i = 0; i < numPoints; i++) {
-                const angle = i * angleStep - Math.PI / 2;
-                
-                // Axis line
-                ctx.beginPath();
-                ctx.moveTo(centerX, centerY);
-                ctx.lineTo(centerX + Math.cos(angle) * radius, centerY + Math.sin(angle) * radius);
-                ctx.stroke();
-                
-                // Label
-                const labelX = centerX + Math.cos(angle) * (radius + 20);
-                const labelY = centerY + Math.sin(angle) * (radius + 20);
-                
-                // Adjust text alignment based on position
-                if (Math.cos(angle) > 0.1) ctx.textAlign = 'left';
-                else if (Math.cos(angle) < -0.1) ctx.textAlign = 'right';
-                else ctx.textAlign = 'center';
-                
-                ctx.fillText(data[i].label, labelX, labelY);
-            }
-            
-            // Draw data polygon
-            ctx.fillStyle = 'rgba(212, 168, 67, 0.4)'; // accent-gold with opacity
-            ctx.strokeStyle = '#d4a843'; // accent-gold
-            ctx.lineWidth = 2;
-            
+
+    (function loop() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0 || p.x > W) p.dx *= -1;
+        if (p.y < 0 || p.y > H) p.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245,158,11,${p.a})`;
+        ctx.fill();
+      });
+      // Draw connecting lines between close particles
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
             ctx.beginPath();
-            for (let i = 0; i < numPoints; i++) {
-                const angle = i * angleStep - Math.PI / 2;
-                const r = radius * data[i].value;
-                const x = centerX + Math.cos(angle) * r;
-                const y = centerY + Math.sin(angle) * r;
-                
-                if (i === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-            }
-            ctx.closePath();
-            ctx.fill();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(245,158,11,${0.08 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.5;
             ctx.stroke();
-            
-            // Draw data points
-            ctx.fillStyle = '#22d3ee'; // accent-cyan
-            for (let i = 0; i < numPoints; i++) {
-                const angle = i * angleStep - Math.PI / 2;
-                const r = radius * data[i].value;
-                const x = centerX + Math.cos(angle) * r;
-                const y = centerY + Math.sin(angle) * r;
-                
-                ctx.beginPath();
-                ctx.arc(x, y, 4, 0, Math.PI * 2);
-                ctx.fill();
-            }
+          }
         }
-        
-        drawRadar();
-    }
-    
-    // 3. Reveal elements on scroll
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
-    };
-    
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-    
-    // Apply starting styles to elements and observe them
-    document.querySelectorAll('.timeline-card, .arch-visual, .highlight-card, .repo-card').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
-        observer.observe(el);
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // 2. Count-up animation for stats
+  const countEls = document.querySelectorAll('[data-target]');
+  const countUp = (el) => {
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = Math.ceil(target / 40);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current;
+      if (current >= target) clearInterval(timer);
+    }, 30);
+  };
+
+  // 3. Scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+        // trigger count-up if inside a stat
+        entry.target.querySelectorAll('[data-target]').forEach(countUp);
+      }
     });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // trigger count-up for hero stats when hero loads
+  const heroSection = document.getElementById('hero');
+  if (heroSection) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        document.querySelectorAll('[data-target]').forEach(countUp);
+        heroObserver.disconnect();
+      }
+    }, { threshold: 0.3 });
+    heroObserver.observe(heroSection);
+  }
+
+  // 4. Radar chart (canvas, no library)
+  const radar = document.getElementById('radar-chart');
+  if (radar) {
+    const ctx = radar.getContext('2d');
+    const W = radar.width, H = radar.height;
+    const cx = W / 2, cy = H / 2;
+    const R = Math.min(cx, cy) - 48;
+    const labels = ['Docs', 'Coding', 'Data', 'Abstract', 'Backtest', 'Optimize', 'PaperTrade'];
+    const scores = [0.50, 0.70, 0.40, 0.60, 0.70, 0.80, 0.90];
+    const N = labels.length;
+    const angle = (i) => (Math.PI * 2 * i) / N - Math.PI / 2;
+
+    // grid rings
+    [0.25, 0.5, 0.75, 1].forEach(frac => {
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const a = angle(i);
+        const x = cx + Math.cos(a) * R * frac;
+        const y = cy + Math.sin(a) * R * frac;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(51,65,85,0.8)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // axes + labels
+    ctx.font = '11px Space Grotesk, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    labels.forEach((lbl, i) => {
+      const a = angle(i);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+      ctx.strokeStyle = 'rgba(51,65,85,0.6)';
+      ctx.stroke();
+      const lx = cx + Math.cos(a) * (R + 22);
+      const ly = cy + Math.sin(a) * (R + 22);
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText(lbl, lx, ly);
+    });
+
+    // data polygon
+    ctx.beginPath();
+    scores.forEach((s, i) => {
+      const a = angle(i);
+      const x = cx + Math.cos(a) * R * s;
+      const y = cy + Math.sin(a) * R * s;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(245,158,11,0.18)';
+    ctx.fill();
+    ctx.strokeStyle = '#F59E0B';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // dots
+    scores.forEach((s, i) => {
+      const a = angle(i);
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * R * s, cy + Math.sin(a) * R * s, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#FBBF24';
+      ctx.fill();
+    });
+  }
+
+  // 5. Respect prefers-reduced-motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
 });
