@@ -193,39 +193,98 @@
       <p class="section-desc text-muted">The flagship system: 15+ modules, 182 data flows, 12,000+ lines of production Python — analyzed via code graph.</p>
     </div>
 
-    <!-- 5-LAYER ARCHITECTURE -->
+    <!-- 5-LAYER ARCHITECTURE DIAGRAM -->
     <div class="dd-subtitle reveal">System Architecture — 5 Layers</div>
-    <div class="arch-layers-full reveal">
-      <div class="arch-layer core">
-        <div class="arch-layer-badge">Layer 1</div>
-        <div class="arch-layer-name">Core Trading Engine</div>
-        <div class="arch-layer-desc">GridStrategy (2,721 lines) — multi-layer grid with Z-Score adaptive spacing, trailing pending orders, breakeven management, and individualized SL/TP per grid level. BasketManager for profit-based cluster closing.</div>
-        <div class="arch-layer-files">strategy_logic.py · basket_manager.py</div>
+    <div class="arch-diagram reveal">
+
+      <div class="arch-node core">
+        <div class="arch-node-badge">Layer 1</div>
+        <div class="arch-node-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <div class="arch-node-name">Core Trading Engine</div>
+        <div class="arch-node-metrics">
+          <span class="arch-metric">2,721 lines</span>
+          <span class="arch-metric">Z-Score Grid</span>
+        </div>
+        <div class="arch-node-tags">
+          <span>strategy_logic.py</span>
+          <span>basket_manager.py</span>
+        </div>
       </div>
-      <div class="arch-layer ml">
-        <div class="arch-layer-badge">Layer 2</div>
-        <div class="arch-layer-name">Intelligence Layer (ML)</div>
-        <div class="arch-layer-desc">MLRegimePredictor (1,527 lines) — 5-state market classifier using 9 engineered features. V2 extends with LightGBM. Multi-estimator volatility: Rolling Std, Parkinson, Garman-Klass. Model drift detection at 2x/3x ATR ratio.</div>
-        <div class="arch-layer-files">ml_regime.py · ml_regime_v2.py · online_learning_engine.py</div>
+
+      <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none"><path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="arch-node ml">
+        <div class="arch-node-badge">Layer 2</div>
+        <div class="arch-node-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 20v-2a6 6 0 0112 0v2"/><circle cx="12" cy="8" r="1" fill="currentColor"/></svg>
+        </div>
+        <div class="arch-node-name">Intelligence (ML)</div>
+        <div class="arch-node-metrics">
+          <span class="arch-metric">5 states</span>
+          <span class="arch-metric">9 features</span>
+        </div>
+        <div class="arch-node-tags">
+          <span>ml_regime.py</span>
+          <span>online_learning.py</span>
+        </div>
       </div>
-      <div class="arch-layer risk">
-        <div class="arch-layer-badge">Layer 3</div>
-        <div class="arch-layer-name">Risk Management</div>
-        <div class="arch-layer-desc">AdaptiveParameterEngine (1,465 lines) — the "brain" of auto-tuning. MFE/MAE analysis diagnoses SL_TOO_TIGHT / EXIT_TOO_EARLY / WRONG_DIRECTION. LearningEngine with model versioning, dangerous hour detection, and session-based lot scaling.</div>
-        <div class="arch-layer-files">risk_manager.py · learning_engine.py · news_filter.py</div>
+
+      <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none"><path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="arch-node risk">
+        <div class="arch-node-badge">Layer 3</div>
+        <div class="arch-node-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="arch-node-name">Risk Management</div>
+        <div class="arch-node-metrics">
+          <span class="arch-metric">12+ layers</span>
+          <span class="arch-metric">MFE/MAE</span>
+        </div>
+        <div class="arch-node-tags">
+          <span>risk_manager.py</span>
+          <span>learning_engine.py</span>
+        </div>
       </div>
-      <div class="arch-layer exec">
-        <div class="arch-layer-badge">Layer 4</div>
-        <div class="arch-layer-name">Execution & Data</div>
-        <div class="arch-layer-desc">MT5Executor (1,843 lines) — market/pending order execution with retry logic, SL/TP in same request, ManualOrderProtector for auto-protecting manual trades. DataProvider (635 lines) — ATR, RSI, EMA, ADX, Bollinger, Z-Score, Hurst Exponent, Stochastic.</div>
-        <div class="arch-layer-files">execution_mt5.py · data_provider.py · state_manager.py</div>
+
+      <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none"><path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="arch-node exec">
+        <div class="arch-node-badge">Layer 4</div>
+        <div class="arch-node-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="arch-node-name">Execution & Data</div>
+        <div class="arch-node-metrics">
+          <span class="arch-metric">1,843 lines</span>
+          <span class="arch-metric">8 indicators</span>
+        </div>
+        <div class="arch-node-tags">
+          <span>execution_mt5.py</span>
+          <span>data_provider.py</span>
+        </div>
       </div>
-      <div class="arch-layer cloud">
-        <div class="arch-layer-badge">Layer 5</div>
-        <div class="arch-layer-name">Cloud & Monitoring</div>
-        <div class="arch-layer-desc">CloudReporter (733 lines) — non-blocking async Supabase sync via thread-safe queue. Status, positions, trades, daily summaries, alerts with auto-disable circuit breaker. Backtester (600 lines) — tick-by-tick M1 simulation with realistic spread/slippage.</div>
-        <div class="arch-layer-files">cloud_reporter.py · backtester_engine.py</div>
+
+      <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none"><path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="arch-node cloud">
+        <div class="arch-node-badge">Layer 5</div>
+        <div class="arch-node-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+        </div>
+        <div class="arch-node-name">Cloud & Monitoring</div>
+        <div class="arch-node-metrics">
+          <span class="arch-metric">733 lines</span>
+          <span class="arch-metric">Supabase</span>
+        </div>
+        <div class="arch-node-tags">
+          <span>cloud_reporter.py</span>
+          <span>backtester.py</span>
+        </div>
       </div>
+
     </div>
 
     <!-- MODULE GRID -->
@@ -287,43 +346,69 @@
     <div class="dd-subtitle reveal" style="margin-top:3.5rem;">Data Flow Pipeline — 182 Traced Flows</div>
     <div class="data-flow-pipeline reveal">
       <div class="df-step">
-        <div class="df-icon">📊</div>
+        <div class="df-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
+        </div>
         <div class="df-label">MT5 OHLCV Feed</div>
         <div class="df-detail">M1/M5/H1/M30 via DataProvider</div>
       </div>
-      <div class="df-arrow">→</div>
+      <div class="df-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
       <div class="df-step">
-        <div class="df-icon">📐</div>
+        <div class="df-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
         <div class="df-label">Indicator Engine</div>
         <div class="df-detail">ATR · RSI · EMA · ADX · BB · Z-Score · Hurst</div>
       </div>
-      <div class="df-arrow">→</div>
+      <div class="df-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
       <div class="df-step ml">
-        <div class="df-icon">🧠</div>
+        <div class="df-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v1a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 21v-1a6 6 0 0112 0v1"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>
+        </div>
         <div class="df-label">ML Regime</div>
         <div class="df-detail">9 features → 5-state classifier + volatility forecast</div>
       </div>
-      <div class="df-arrow">→</div>
+      <div class="df-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
       <div class="df-step">
-        <div class="df-icon">⚙️</div>
+        <div class="df-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg>
+        </div>
         <div class="df-label">Grid Engine</div>
         <div class="df-detail">Dynamic levels · Smart Gap · Session-aware spacing</div>
       </div>
-      <div class="df-arrow">→</div>
+      <div class="df-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
       <div class="df-step risk">
-        <div class="df-icon">🛡️</div>
+        <div class="df-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
         <div class="df-label">Risk Filter</div>
         <div class="df-detail">12+ layers · News filter · Kill switches</div>
       </div>
-      <div class="df-arrow">→</div>
+      <div class="df-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
       <div class="df-step">
-        <div class="df-icon">💹</div>
+        <div class="df-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
         <div class="df-label">MT5 Execution</div>
         <div class="df-detail">Market/Pending orders · Retry · Auto-fix</div>
       </div>
-      <div class="df-arrow">→</div>
+      <div class="df-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
       <div class="df-step cloud">
-        <div class="df-icon">☁️</div>
+        <div class="df-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+        </div>
         <div class="df-label">Cloud Sync</div>
         <div class="df-detail">Supabase · Async queue · Alerts</div>
       </div>
