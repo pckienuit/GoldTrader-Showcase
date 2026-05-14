@@ -1,882 +1,1147 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GoldTrader Series | Algorithmic Trading Portfolio</title>
-<meta name="description" content="GoldTrader — Adaptive ML-driven algorithmic trading system for XAUUSD by Phan Chi Kien. 6 versions, 136+ commits.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoldTrader Series | Algorithmic Trading Portfolio</title>
+  <meta name="description"
+    content="GoldTrader — Adaptive ML-driven algorithmic trading system for XAUUSD by Phan Chi Kien. 6 versions, 136+ commits.">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<nav id="navbar">
-  <span class="nav-logo">Gold<span>Trader</span></span>
-  <ul class="nav-links">
-    <li><a href="#timeline">Timeline</a></li>
-    <li><a href="#explorer">Explorer</a></li>
-    <li><a href="#deep-dive">Architecture</a></li>
-    <li><a href="#matrix">Features</a></li>
-    <li><a href="#performance">Performance</a></li>
-    <li><a href="#compliance">PLUTUS</a></li>
-    <li><a href="#repositories">Repos</a></li>
-  </ul>
-  <a href="https://github.com/pckienuit" target="_blank" class="btn btn-primary btn-sm nav-cta">GitHub</a>
-</nav>
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <span class="nav-logo">Gold<span>Trader</span></span>
+    <ul class="nav-links">
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#explorer">Explorer</a></li>
+      <li><a href="#deep-dive">Architecture</a></li>
+      <li><a href="#matrix">Features</a></li>
+      <li><a href="#performance">Performance</a></li>
+      <li><a href="#compliance">PLUTUS</a></li>
+      <li><a href="#repositories">Repos</a></li>
+    </ul>
+    <a href="https://github.com/pckienuit" target="_blank" class="btn btn-primary btn-sm nav-cta">GitHub</a>
+  </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-content">
-    <div class="hero-eyebrow">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-      ALGOTRADE Internship Application
-    </div>
-    <h1 class="hero-title">GoldTrader<br>Series</h1>
-    <p class="hero-sub">Adaptive ML-driven algorithmic trading system for XAUUSD on MetaTrader 5 — built across 6 iterative versions.</p>
-    <div class="stats-ribbon">
-      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Versions</span></div>
-      <div class="stat-item"><span class="stat-value" data-target="136">0</span><span class="stat-label">Commits</span></div>
-      <div class="stat-item"><span class="stat-value">15+</span><span class="stat-label">Modules</span></div>
-      <div class="stat-item"><span class="stat-value">5</span><span class="stat-label">Regimes</span></div>
-    </div>
-    <div class="hero-actions">
-      <a href="#timeline" class="btn btn-primary">View Timeline</a>
-      <a href="https://github.com/pckienuit/GoldTrader2" target="_blank" class="btn btn-outline">Flagship Repo</a>
-    </div>
-  </div>
-</section>
-
-<!-- ABSTRACT -->
-<section id="abstract">
-  <div class="container">
-    <div class="text-center" style="margin-bottom:2.5rem;">
-      <span class="section-tag">Overview</span>
-      <h2 class="section-title">What is GoldTrader?</h2>
-    </div>
-    <div class="abstract-card">
-      <p><strong>GoldTrader</strong> is a series of adaptive algorithmic trading systems targeting the XAUUSD (Gold/USD) market on MetaTrader 5. Developed iteratively across 6 major versions, the project demonstrates a clear evolution from a simple dual-bot strategy to a production-grade ML-driven system.</p>
-      <p>The flagship <strong>GoldTrader2</strong> combines a 5-state market regime classifier (RandomForest/LightGBM), an ATR-adaptive grid engine with Smart Gap logic, and a multi-layer risk management system with over 12 protective mechanisms — all backed by real-time cloud monitoring via Supabase.</p>
-      <p>Later versions (v5, v6) branch into research territory: State Machine architecture, Fuzzy Logic decision cores, and ANFIS (Adaptive Neuro-Fuzzy Inference System) risk modules — representing active exploration of hybrid AI approaches in systematic trading.</p>
-    </div>
-  </div>
-</section>
-
-<!-- TIMELINE -->
-<section id="timeline">
-  <div class="container">
-    <div class="text-center" style="margin-bottom:3rem;">
-      <span class="section-tag">Evolution</span>
-      <h2 class="section-title">System Timeline</h2>
-      <p class="section-desc text-muted" style="margin:0 auto;">From prototype to production — 6 versions across 4 months of iterative development.</p>
-    </div>
-
-    <div class="timeline">
-
-      <!-- V1 -->
-      <div class="tl-item reveal">
-        <div class="tl-card">
-          <div class="tl-date">January 2026</div>
-          <span class="badge badge-origin">Origin</span>
-          <h3 class="tl-title">GoldTraderBot (v1)</h3>
-          <ul class="tl-features">
-            <li>Dual-strategy: M5 Trend + M1 Grid</li>
-            <li>Basic MT5 integration</li>
-            <li>Monolithic single-file architecture</li>
-          </ul>
-          <div class="tl-meta">
-            <span class="tl-commits">16 commits</span>
-            <a href="https://github.com/pckienuit/GoldTraderBot" target="_blank" class="btn btn-outline btn-sm">Source</a>
-          </div>
-        </div>
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="12" r="10" />
+        </svg>
+        ALGOTRADE Internship Application
       </div>
-
-      <!-- V2 -->
-      <div class="tl-item right featured reveal">
-        <div class="tl-card">
-          <div class="tl-date">March 2026</div>
-          <span class="badge badge-flagship">&#9733; Flagship / Production</span>
-          <h3 class="tl-title">GoldTrader2</h3>
-          <ul class="tl-features">
-            <li><strong>ML Regime Detection</strong> — 5 market states</li>
-            <li><strong>Smart Gap Grid</strong> — Z-Score adaptive spacing</li>
-            <li><strong>Online Learning Engine</strong> — MFE/MAE auto-tuning</li>
-            <li>Real-time cloud monitoring (Supabase)</li>
-            <li>12+ risk protection layers</li>
-          </ul>
-          <div class="tl-meta">
-            <span class="tl-commits">136 commits</span>
-            <a href="https://github.com/pckienuit/GoldTrader2" target="_blank" class="btn btn-primary btn-sm">Source</a>
-          </div>
+      <h1 class="hero-title">GoldTrader<br>Series</h1>
+      <p class="hero-sub">Adaptive ML-driven algorithmic trading system for XAUUSD on MetaTrader 5 — built across 6
+        iterative versions.</p>
+      <div class="stats-ribbon">
+        <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Versions</span>
         </div>
+        <div class="stat-item"><span class="stat-value" data-target="136">0</span><span
+            class="stat-label">Commits</span></div>
+        <div class="stat-item"><span class="stat-value">15+</span><span class="stat-label">Modules</span></div>
+        <div class="stat-item"><span class="stat-value">5</span><span class="stat-label">Regimes</span></div>
       </div>
-
-      <!-- V3 -->
-      <div class="tl-item reveal">
-        <div class="tl-card">
-          <div class="tl-date">March 2026</div>
-          <span class="badge badge-exp">Experimental</span>
-          <h3 class="tl-title">GoldTrader3</h3>
-          <ul class="tl-features">
-            <li>Deep OOP refactoring of v2</li>
-            <li>Structural separation of concerns</li>
-          </ul>
-          <div class="tl-meta">
-            <span class="tl-commits">13 commits</span>
-            <a href="https://github.com/pckienuit/GoldTrader3" target="_blank" class="btn btn-outline btn-sm">Source</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- V4 -->
-      <div class="tl-item right reveal">
-        <div class="tl-card">
-          <div class="tl-date">March 2026</div>
-          <span class="badge badge-exp">Experimental</span>
-          <h3 class="tl-title">GoldTrader4</h3>
-          <ul class="tl-features">
-            <li>First introduction of Fuzzy Logic</li>
-            <li>Quant math utilities</li>
-          </ul>
-          <div class="tl-meta">
-            <span class="tl-commits">6 commits</span>
-            <a href="https://github.com/pckienuit/GoldTrader4" target="_blank" class="btn btn-outline btn-sm">Source</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- V5 -->
-      <div class="tl-item research reveal">
-        <div class="tl-card">
-          <div class="tl-date">April 2026</div>
-          <span class="badge badge-research">Advanced</span>
-          <h3 class="tl-title">GoldTrader5</h3>
-          <ul class="tl-features">
-            <li><strong>State Machine architecture</strong></li>
-            <li>Fuzzy Brain decision engine</li>
-            <li>Cluster-based regime engine</li>
-          </ul>
-          <div class="tl-meta">
-            <span class="tl-commits">10 commits</span>
-            <a href="https://github.com/pckienuit/GoldTrader5" target="_blank" class="btn btn-outline btn-sm">Source</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- V6 -->
-      <div class="tl-item right research reveal">
-        <div class="tl-card">
-          <div class="tl-date">May 2026</div>
-          <span class="badge badge-research">Latest Research</span>
-          <h3 class="tl-title">GoldTrader6</h3>
-          <ul class="tl-features">
-            <li><strong>ANFIS Risk Module</strong></li>
-            <li>Advanced indicator engine</li>
-            <li>Refined fuzzy trading system</li>
-          </ul>
-          <div class="tl-meta">
-            <span class="tl-commits">8 commits</span>
-            <a href="https://github.com/pckienuit/GoldTrader6" target="_blank" class="btn btn-outline btn-sm">Source</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- DEEP DIVE -->
-<section id="deep-dive">
-  <div class="container">
-    <div style="margin-bottom:3rem;">
-      <span class="section-tag">Architecture</span>
-      <h2 class="section-title">GoldTrader2 — Deep Dive</h2>
-      <p class="section-desc text-muted">The flagship system: 15+ modules, 182 data flows, 12,000+ lines of production Python — analyzed via code graph.</p>
-    </div>
-
-    <!-- 5-LAYER ARCHITECTURE DIAGRAM -->
-    <div class="dd-subtitle reveal">System Architecture — 5 Layers</div>
-    <div class="arch-diagram reveal">
-
-      <div class="arch-node core">
-        <div class="arch-node-badge">Layer 1</div>
-        <div class="arch-node-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
-        </div>
-        <div class="arch-node-name">Core Trading Engine</div>
-        <div class="arch-node-metrics">
-          <span class="arch-metric">2,721 lines</span>
-          <span class="arch-metric">Z-Score Grid</span>
-        </div>
-        <div class="arch-node-tags">
-          <span>strategy_logic.py</span>
-          <span>basket_manager.py</span>
-        </div>
-      </div>
-
-      <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none"><path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-
-      <div class="arch-node ml">
-        <div class="arch-node-badge">Layer 2</div>
-        <div class="arch-node-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 20v-2a6 6 0 0112 0v2"/><circle cx="12" cy="8" r="1" fill="currentColor"/></svg>
-        </div>
-        <div class="arch-node-name">Intelligence (ML)</div>
-        <div class="arch-node-metrics">
-          <span class="arch-metric">5 states</span>
-          <span class="arch-metric">9 features</span>
-        </div>
-        <div class="arch-node-tags">
-          <span>ml_regime.py</span>
-          <span>online_learning.py</span>
-        </div>
-      </div>
-
-      <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none"><path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-
-      <div class="arch-node risk">
-        <div class="arch-node-badge">Layer 3</div>
-        <div class="arch-node-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <div class="arch-node-name">Risk Management</div>
-        <div class="arch-node-metrics">
-          <span class="arch-metric">12+ layers</span>
-          <span class="arch-metric">MFE/MAE</span>
-        </div>
-        <div class="arch-node-tags">
-          <span>risk_manager.py</span>
-          <span>learning_engine.py</span>
-        </div>
-      </div>
-
-      <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none"><path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-
-      <div class="arch-node exec">
-        <div class="arch-node-badge">Layer 4</div>
-        <div class="arch-node-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </div>
-        <div class="arch-node-name">Execution & Data</div>
-        <div class="arch-node-metrics">
-          <span class="arch-metric">1,843 lines</span>
-          <span class="arch-metric">8 indicators</span>
-        </div>
-        <div class="arch-node-tags">
-          <span>execution_mt5.py</span>
-          <span>data_provider.py</span>
-        </div>
-      </div>
-
-      <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none"><path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-
-      <div class="arch-node cloud">
-        <div class="arch-node-badge">Layer 5</div>
-        <div class="arch-node-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
-        </div>
-        <div class="arch-node-name">Cloud & Monitoring</div>
-        <div class="arch-node-metrics">
-          <span class="arch-metric">733 lines</span>
-          <span class="arch-metric">Supabase</span>
-        </div>
-        <div class="arch-node-tags">
-          <span>cloud_reporter.py</span>
-          <span>backtester.py</span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- MODULE GRID -->
-    <div class="dd-subtitle reveal" style="margin-top:3.5rem;">Key Modules — Detailed Breakdown</div>
-    <div class="module-grid-full reveal">
-      <div class="module-card">
-        <div class="module-file">ml_regime.py</div>
-        <div class="module-lines">1,527 lines</div>
-        <div class="module-desc">5-state regime classifier (SIDEWAYS → PENDING_BREAKOUT). Uses 9 ML features with sin/cos time encoding. RandomForest base + LightGBM V2 variant via class inheritance.</div>
-      </div>
-      <div class="module-card">
-        <div class="module-file">strategy_logic.py</div>
-        <div class="module-lines">2,721 lines</div>
-        <div class="module-desc">Core grid trading engine. Dynamic grid levels from ML predictions. Smart Gap (Z-Score) prevents entries during sharp directional moves. Multi-step trailing + breakeven at +15 pips.</div>
-      </div>
-      <div class="module-card">
-        <div class="module-file">learning_engine.py</div>
-        <div class="module-lines">2,193 lines</div>
-        <div class="module-desc">LearningEngine (model versioning + rollback) + AdaptiveParameterEngine (auto-tunes grid/SELL/TF params, session lot multipliers, max positions — all from live trade data).</div>
-      </div>
-      <div class="module-card">
-        <div class="module-file">execution_mt5.py</div>
-        <div class="module-lines">2,162 lines</div>
-        <div class="module-desc">MT5Executor — complete broker bridge: market + pending order execution, order modification with auto-fix, ManualOrderProtector adds SL/TP + breakeven + trailing to manual trades.</div>
-      </div>
-      <div class="module-card">
-        <div class="module-file">cloud_reporter.py</div>
-        <div class="module-lines">796 lines</div>
-        <div class="module-desc">Non-blocking async Supabase reporter via background thread. BotStatusPayload dataclass with 15+ fields. Queue(maxsize=1000), rate limiter, 5-min error cooldown + auto re-enable.</div>
-      </div>
-      <div class="module-card">
-        <div class="module-file">data_provider.py</div>
-        <div class="module-lines">635 lines</div>
-        <div class="module-desc">Live MT5 + CSV data hub. Calculates ATR, RSI, EMA, ADX, Bollinger Bands (with squeeze detection), Stochastic, Z-Score, and Hurst Exponent (R/S analysis for trend/mean-reversion).</div>
-      </div>
-      <div class="module-card">
-        <div class="module-file">backtester_engine.py</div>
-        <div class="module-lines">600 lines</div>
-        <div class="module-desc">High-precision backtester using identical live components. Tick-by-tick M1 simulation, 2% fill rejection rate, dynamic spread during high volatility, realistic slippage + commission.</div>
-      </div>
-      <div class="module-card">
-        <div class="module-file">risk_manager.py</div>
-        <div class="module-lines">—</div>
-        <div class="module-desc">12+ protection layers: ML drift kill switch, daily equity stop, de-leverage tiers, anomaly detection, news filter integration, session-based scaling, dangerous hour blocking.</div>
-      </div>
-      <div class="module-card">
-        <div class="module-file">news_filter.py</div>
-        <div class="module-lines">—</div>
-        <div class="module-desc">Auto-suspends trading during high-impact events (FOMC, NFP, CPI). Calendar refresh scheduling with _should_refresh_calendar. Event parsing via _parse_news_events.</div>
-      </div>
-      <div class="module-card">
-        <div class="module-file">online_learning_engine.py</div>
-        <div class="module-lines">506 lines</div>
-        <div class="module-desc">Real-time volatility learning — Layer 1 OnlineVolatilityLearner only (Layers 2-4 SAC/PER/MetaController removed for production stability). Feeds MLRegimePredictor retraining.</div>
+      <div class="hero-actions">
+        <a href="#timeline" class="btn btn-primary">View Timeline</a>
+        <a href="https://github.com/pckienuit/GoldTrader2" target="_blank" class="btn btn-outline">Flagship Repo</a>
       </div>
     </div>
+  </section>
 
-    <!-- DATA FLOW -->
-    <div class="dd-subtitle reveal" style="margin-top:3.5rem;">Data Flow Pipeline — 182 Traced Flows</div>
-    <div class="data-flow-pipeline reveal">
-      <div class="df-step">
-        <div class="df-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
-        </div>
-        <div class="df-label">MT5 OHLCV Feed</div>
-        <div class="df-detail">M1/M5/H1/M30 via DataProvider</div>
+  <!-- ABSTRACT -->
+  <section id="abstract">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:2.5rem;">
+        <span class="section-tag">Overview</span>
+        <h2 class="section-title">What is GoldTrader?</h2>
       </div>
-      <div class="df-arrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </div>
-      <div class="df-step">
-        <div class="df-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        </div>
-        <div class="df-label">Indicator Engine</div>
-        <div class="df-detail">ATR · RSI · EMA · ADX · BB · Z-Score · Hurst</div>
-      </div>
-      <div class="df-arrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </div>
-      <div class="df-step ml">
-        <div class="df-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v1a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 21v-1a6 6 0 0112 0v1"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>
-        </div>
-        <div class="df-label">ML Regime</div>
-        <div class="df-detail">9 features → 5-state classifier + volatility forecast</div>
-      </div>
-      <div class="df-arrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </div>
-      <div class="df-step">
-        <div class="df-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg>
-        </div>
-        <div class="df-label">Grid Engine</div>
-        <div class="df-detail">Dynamic levels · Smart Gap · Session-aware spacing</div>
-      </div>
-      <div class="df-arrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </div>
-      <div class="df-step risk">
-        <div class="df-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <div class="df-label">Risk Filter</div>
-        <div class="df-detail">12+ layers · News filter · Kill switches</div>
-      </div>
-      <div class="df-arrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </div>
-      <div class="df-step">
-        <div class="df-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </div>
-        <div class="df-label">MT5 Execution</div>
-        <div class="df-detail">Market/Pending orders · Retry · Auto-fix</div>
-      </div>
-      <div class="df-arrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </div>
-      <div class="df-step cloud">
-        <div class="df-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
-        </div>
-        <div class="df-label">Cloud Sync</div>
-        <div class="df-detail">Supabase · Async queue · Alerts</div>
+      <div class="abstract-card">
+        <p><strong>GoldTrader</strong> is a series of adaptive algorithmic trading systems targeting the XAUUSD
+          (Gold/USD) market on MetaTrader 5. Developed iteratively across 6 major versions, the project demonstrates a
+          clear evolution from a simple dual-bot strategy to a production-grade ML-driven system.</p>
+        <p>The flagship <strong>GoldTrader2</strong> combines a 5-state market regime classifier
+          (RandomForest/LightGBM), an ATR-adaptive grid engine with Smart Gap logic, and a multi-layer risk management
+          system with over 12 protective mechanisms — all backed by real-time cloud monitoring via Supabase.</p>
+        <p>Later versions (v5, v6) branch into research territory: State Machine architecture, Fuzzy Logic decision
+          cores, and ANFIS (Adaptive Neuro-Fuzzy Inference System) risk modules — representing active exploration of
+          hybrid AI approaches in systematic trading.</p>
       </div>
     </div>
+  </section>
 
-    <!-- RISK PROTECTION -->
-    <div class="dd-subtitle reveal" style="margin-top:3.5rem;">Risk Protection — 12+ Layers</div>
-    <div class="risk-grid reveal">
-      <div class="risk-item"><span class="risk-num">01</span><span class="risk-name">ML Model Drift Kill Switch</span><span class="risk-detail">Auto-pause at 3× predicted ATR ratio</span></div>
-      <div class="risk-item"><span class="risk-num">02</span><span class="risk-name">Daily Equity Stop</span><span class="risk-detail">Hard drawdown limit per trading day</span></div>
-      <div class="risk-item"><span class="risk-num">03</span><span class="risk-name">De-leverage Tiers</span><span class="risk-detail">Progressive position sizing reduction</span></div>
-      <div class="risk-item"><span class="risk-num">04</span><span class="risk-name">Anomaly Kill Switch</span><span class="risk-detail">Auto-pause on detected market anomalies</span></div>
-      <div class="risk-item"><span class="risk-num">05</span><span class="risk-name">News Filter</span><span class="risk-detail">Suspend during FOMC, NFP, CPI events</span></div>
-      <div class="risk-item"><span class="risk-num">06</span><span class="risk-name">Session Scaling</span><span class="risk-detail">Different risk for Asia / EU / US / Overlap</span></div>
-      <div class="risk-item"><span class="risk-num">07</span><span class="risk-name">Dangerous Hour Detector</span><span class="risk-detail">ML-identified losing time windows</span></div>
-      <div class="risk-item"><span class="risk-num">08</span><span class="risk-name">Basket Close Logic</span><span class="risk-detail">Profit-based cluster closing targets</span></div>
-      <div class="risk-item"><span class="risk-num">09</span><span class="risk-name">Breakeven Lock</span><span class="risk-detail">Lock profit at +15 pips on winning trades</span></div>
-      <div class="risk-item"><span class="risk-num">10</span><span class="risk-name">Multi-step Trailing</span><span class="risk-detail">Tighter trailing as profit increases</span></div>
-      <div class="risk-item"><span class="risk-num">11</span><span class="risk-name">Position Protection Retry</span><span class="risk-detail">Ensures SL/TP on all open positions</span></div>
-      <div class="risk-item"><span class="risk-num">12</span><span class="risk-name">Manual Order Guard</span><span class="risk-detail">Auto-protects manual MT5 trades with SL/TP</span></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- FEATURE MATRIX -->
-<section id="matrix">
-  <div class="container">
-    <div style="margin-bottom:2.5rem;">
-      <span class="section-tag">Comparison</span>
-      <h2 class="section-title">Feature Matrix</h2>
-    </div>
-    <div class="matrix-wrap reveal">
-      <table class="feature-table">
-        <thead>
-          <tr>
-            <th>Feature</th>
-            <th>v1</th>
-            <th class="flagship">v2</th>
-            <th>v3</th>
-            <th>v4</th>
-            <th>v5</th>
-            <th>v6</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>ML Regime Detection</td><td class="icon-no">&#8212;</td><td class="icon-yes">&#10003;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-part">~</td><td class="icon-part">~</td></tr>
-          <tr><td>Adaptive Grid Trading</td><td class="icon-part">~</td><td class="icon-yes">&#10003;</td><td class="icon-part">~</td><td class="icon-part">~</td><td class="icon-yes">&#10003;</td><td class="icon-yes">&#10003;</td></tr>
-          <tr><td>Online Learning</td><td class="icon-no">&#8212;</td><td class="icon-yes">&#10003;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-part">~</td><td class="icon-part">~</td></tr>
-          <tr><td>Fuzzy Logic / ANFIS</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-yes">&#10003;</td><td class="icon-yes">&#10003;</td><td class="icon-yes">&#10003;</td></tr>
-          <tr><td>State Machine Arch.</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-yes">&#10003;</td><td class="icon-yes">&#10003;</td></tr>
-          <tr><td>Multi-Layer Risk (12+)</td><td class="icon-no">&#8212;</td><td class="icon-yes">&#10003;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-part">~</td><td class="icon-part">~</td></tr>
-          <tr><td>Cloud Monitoring</td><td class="icon-no">&#8212;</td><td class="icon-yes">&#10003;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td></tr>
-          <tr><td>News Filter</td><td class="icon-no">&#8212;</td><td class="icon-yes">&#10003;</td><td class="icon-no">&#8212;</td><td class="icon-no">&#8212;</td><td class="icon-yes">&#10003;</td><td class="icon-yes">&#10003;</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-
-<!-- LIVE PERFORMANCE -->
-<section id="performance">
-  <div class="container">
-    <div style="margin-bottom:2.5rem;">
-      <span class="section-tag">Live Data</span>
-      <h2 class="section-title">Trading Performance</h2>
-      <p class="section-desc text-muted">1,029 real trades from GoldTrader2 production (Feb 9 &ndash; Mar 12, 2026) &mdash; data synced to Supabase in real-time. Performance segmented by git branch to show iterative improvement.</p>
-    </div>
-
-    <!-- STAT CARDS -->
-    <div class="perf-stats reveal">
-      <div class="perf-stat-card">
-        <div class="perf-stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        </div>
-        <div class="perf-stat-value">1,029</div>
-        <div class="perf-stat-label">Total Trades</div>
-        <div class="perf-stat-sub">Feb 9 &ndash; Mar 12, 2026</div>
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:3rem;">
+        <span class="section-tag">Evolution</span>
+        <h2 class="section-title">System Timeline</h2>
+        <p class="section-desc text-muted" style="margin:0 auto;">From prototype to production — 6 versions across 4
+          months of iterative development.</p>
       </div>
-      <div class="perf-stat-card">
-        <div class="perf-stat-icon cyan">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </div>
-        <div class="perf-stat-value">39.2%</div>
-        <div class="perf-stat-label">Win Rate</div>
-        <div class="perf-stat-sub">391 wins / 1,029 total</div>
-      </div>
-      <div class="perf-stat-card">
-        <div class="perf-stat-icon green">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="perf-stat-value">1.14</div>
-        <div class="perf-stat-label">Profit Factor</div>
-        <div class="perf-stat-sub">Overall across all branches</div>
-      </div>
-      <div class="perf-stat-card">
-        <div class="perf-stat-icon green">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
-        </div>
-        <div class="perf-stat-value">+$302</div>
-        <div class="perf-stat-label">Net PnL</div>
-        <div class="perf-stat-sub">+$302.79 on $2,000 account</div>
-      </div>
-    </div>
 
-    <!-- CHARTS GRID -->
-    <div class="perf-charts reveal">
+      <div class="timeline">
 
-      <!-- Branch Comparison -->
-      <div class="perf-chart-card" style="grid-column: 1 / -1;">
-        <div class="perf-chart-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg>
-          Branch Performance Comparison
-        </div>
-        <div class="branch-compare">
-          <div class="branch-row">
-            <div class="branch-info">
-              <span class="branch-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg> main</span>
-              <span class="branch-period">Feb 9 &ndash; 20</span>
+        <!-- V1 -->
+        <div class="tl-item reveal">
+          <div class="tl-card">
+            <div class="tl-date">January 2026</div>
+            <span class="badge badge-origin">Origin</span>
+            <h3 class="tl-title">GoldTraderBot (v1)</h3>
+            <ul class="tl-features">
+              <li>Dual-strategy: M5 Trend + M1 Grid</li>
+              <li>Basic MT5 integration</li>
+              <li>Monolithic single-file architecture</li>
+            </ul>
+            <div class="tl-meta">
+              <span class="tl-commits">16 commits</span>
+              <a href="https://github.com/pckienuit/GoldTraderBot" target="_blank"
+                class="btn btn-outline btn-sm">Source</a>
             </div>
-            <div class="branch-metrics">
-              <span class="branch-trades">621 trades</span>
-              <span class="branch-wr">40.4% WR</span>
-              <span class="branch-pnl green">+$399.08</span>
-              <span class="branch-pf">PF: 1.36</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill green-fill" style="width:100%"></div></div>
-          </div>
-          <div class="branch-row">
-            <div class="branch-info">
-              <span class="branch-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg> add-fuzzy</span>
-              <span class="branch-period">Feb 21 &ndash; Mar 4</span>
-            </div>
-            <div class="branch-metrics">
-              <span class="branch-trades">301 trades</span>
-              <span class="branch-wr">39.2% WR</span>
-              <span class="branch-pnl green">+$82.21</span>
-              <span class="branch-pf">PF: 1.16</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:48.5%;background:var(--cyan)"></div></div>
-          </div>
-          <div class="branch-row">
-            <div class="branch-info">
-              <span class="branch-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg> no-evolution-bot</span>
-              <span class="branch-period">Mar 5 &ndash; 12</span>
-            </div>
-            <div class="branch-metrics">
-              <span class="branch-trades">78 trades</span>
-              <span class="branch-wr">28.2% WR</span>
-              <span class="branch-pnl red">-$178.50</span>
-              <span class="branch-pf">PF: 0.47</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill red-fill" style="width:12.6%"></div></div>
           </div>
         </div>
-        <div class="branch-insight">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-          <span><strong>main</strong> (baseline ML + Grid) is the most profitable branch. <strong>add-fuzzy</strong> introduced fuzzy regime params &mdash; still profitable but lower PF. <strong>no-evolution-bot</strong> simplified the adaptive engine &mdash; underperformed due to reduced market adaptability.</span>
-        </div>
-      </div>
 
-      <!-- Regime Performance -->
-      <div class="perf-chart-card">
-        <div class="perf-chart-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0110 10"/></svg>
-          Regime Performance
-        </div>
-        <canvas id="chart-regime" height="200"></canvas>
-        <div class="perf-chart-legend" id="legend-regime"></div>
-      </div>
-
-      <!-- Session Distribution -->
-      <div class="perf-chart-card">
-        <div class="perf-chart-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          Session Breakdown
-        </div>
-        <canvas id="chart-sessions" height="200"></canvas>
-      </div>
-
-      <!-- Strategy Split -->
-      <div class="perf-chart-card">
-        <div class="perf-chart-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          Strategy Split (main branch)
-        </div>
-        <div class="strategy-compare">
-          <div class="strategy-item">
-            <div class="strategy-header">
-              <span class="strategy-name">Trend Follow</span>
-              <span class="strategy-pnl green">+$358.71</span>
+        <!-- V2 -->
+        <div class="tl-item right featured reveal">
+          <div class="tl-card">
+            <div class="tl-date">March 2026</div>
+            <span class="badge badge-flagship">&#9733; Flagship / Production</span>
+            <h3 class="tl-title">GoldTrader2</h3>
+            <ul class="tl-features">
+              <li><strong>ML Regime Detection</strong> — 5 market states</li>
+              <li><strong>Smart Gap Grid</strong> — Z-Score adaptive spacing</li>
+              <li><strong>Online Learning Engine</strong> — MFE/MAE auto-tuning</li>
+              <li>Real-time cloud monitoring (Supabase)</li>
+              <li>12+ risk protection layers</li>
+            </ul>
+            <div class="tl-meta">
+              <span class="tl-commits">136 commits</span>
+              <a href="https://github.com/pckienuit/GoldTrader2" target="_blank"
+                class="btn btn-primary btn-sm">Source</a>
             </div>
-            <div class="bar-track"><div class="bar-fill green-fill" style="width:90%"></div></div>
-            <div class="strategy-meta">147 trades &middot; 42.9% win rate &middot; Primary alpha source</div>
-          </div>
-          <div class="strategy-item">
-            <div class="strategy-header">
-              <span class="strategy-name">Grid Trading</span>
-              <span class="strategy-pnl green">+$54.71</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--cyan)"></div></div>
-            <div class="strategy-meta">399 trades &middot; 40.4% win rate &middot; Volume generator</div>
-          </div>
-          <div class="strategy-divider"></div>
-          <div class="strategy-item">
-            <div class="strategy-header">
-              <span class="strategy-name">Combined</span>
-              <span class="strategy-pnl gold">+$399.08</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-            <div class="strategy-meta">PF 1.36 &middot; Both strategies profitable on main branch</div>
           </div>
         </div>
+
+        <!-- V3 -->
+        <div class="tl-item reveal">
+          <div class="tl-card">
+            <div class="tl-date">March 2026</div>
+            <span class="badge badge-exp">Experimental</span>
+            <h3 class="tl-title">GoldTrader3</h3>
+            <ul class="tl-features">
+              <li>Deep OOP refactoring of v2</li>
+              <li>Structural separation of concerns</li>
+            </ul>
+            <div class="tl-meta">
+              <span class="tl-commits">13 commits</span>
+              <a href="https://github.com/pckienuit/GoldTrader3" target="_blank"
+                class="btn btn-outline btn-sm">Source</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- V4 -->
+        <div class="tl-item right reveal">
+          <div class="tl-card">
+            <div class="tl-date">March 2026</div>
+            <span class="badge badge-exp">Experimental</span>
+            <h3 class="tl-title">GoldTrader4</h3>
+            <ul class="tl-features">
+              <li>First introduction of Fuzzy Logic</li>
+              <li>Quant math utilities</li>
+            </ul>
+            <div class="tl-meta">
+              <span class="tl-commits">6 commits</span>
+              <a href="https://github.com/pckienuit/GoldTrader4" target="_blank"
+                class="btn btn-outline btn-sm">Source</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- V5 -->
+        <div class="tl-item research reveal">
+          <div class="tl-card">
+            <div class="tl-date">April 2026</div>
+            <span class="badge badge-research">Advanced</span>
+            <h3 class="tl-title">GoldTrader5</h3>
+            <ul class="tl-features">
+              <li><strong>State Machine architecture</strong></li>
+              <li>Fuzzy Brain decision engine</li>
+              <li>Cluster-based regime engine</li>
+            </ul>
+            <div class="tl-meta">
+              <span class="tl-commits">10 commits</span>
+              <a href="https://github.com/pckienuit/GoldTrader5" target="_blank"
+                class="btn btn-outline btn-sm">Source</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- V6 -->
+        <div class="tl-item right research reveal">
+          <div class="tl-card">
+            <div class="tl-date">May 2026</div>
+            <span class="badge badge-research">Latest Research</span>
+            <h3 class="tl-title">GoldTrader6</h3>
+            <ul class="tl-features">
+              <li><strong>ANFIS Risk Module</strong></li>
+              <li>Advanced indicator engine</li>
+              <li>Refined fuzzy trading system</li>
+            </ul>
+            <div class="tl-meta">
+              <span class="tl-commits">8 commits</span>
+              <a href="https://github.com/pckienuit/GoldTrader6" target="_blank"
+                class="btn btn-outline btn-sm">Source</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEP DIVE -->
+  <section id="deep-dive">
+    <div class="container">
+      <div style="margin-bottom:3rem;">
+        <span class="section-tag">Architecture</span>
+        <h2 class="section-title">GoldTrader2 — Deep Dive</h2>
+        <p class="section-desc text-muted">The flagship system: 15+ modules, 182 data flows, 12,000+ lines of production
+          Python — analyzed via code graph.</p>
       </div>
 
-      <!-- Daily PnL -->
-      <div class="perf-chart-card">
-        <div class="perf-chart-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg>
-          Daily Summary (Mar 2&ndash;5)
+      <!-- 5-LAYER ARCHITECTURE DIAGRAM -->
+      <div class="dd-subtitle reveal">System Architecture — 5 Layers</div>
+      <div class="arch-diagram reveal">
+
+        <div class="arch-node core">
+          <div class="arch-node-badge">Layer 1</div>
+          <div class="arch-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M9 9h6M9 12h6M9 15h4" />
+            </svg>
+          </div>
+          <div class="arch-node-name">Core Trading Engine</div>
+          <div class="arch-node-metrics">
+            <span class="arch-metric">2,721 lines</span>
+            <span class="arch-metric">Z-Score Grid</span>
+          </div>
+          <div class="arch-node-tags">
+            <span>strategy_logic.py</span>
+            <span>basket_manager.py</span>
+          </div>
         </div>
-        <canvas id="chart-daily" height="200"></canvas>
+
+        <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none">
+            <path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg></div>
+
+        <div class="arch-node ml">
+          <div class="arch-node-badge">Layer 2</div>
+          <div class="arch-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z" />
+              <path d="M6 20v-2a6 6 0 0112 0v2" />
+              <circle cx="12" cy="8" r="1" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="arch-node-name">Intelligence (ML)</div>
+          <div class="arch-node-metrics">
+            <span class="arch-metric">5 states</span>
+            <span class="arch-metric">9 features</span>
+          </div>
+          <div class="arch-node-tags">
+            <span>ml_regime.py</span>
+            <span>online_learning.py</span>
+          </div>
+        </div>
+
+        <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none">
+            <path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg></div>
+
+        <div class="arch-node risk">
+          <div class="arch-node-badge">Layer 3</div>
+          <div class="arch-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="arch-node-name">Risk Management</div>
+          <div class="arch-node-metrics">
+            <span class="arch-metric">12+ layers</span>
+            <span class="arch-metric">MFE/MAE</span>
+          </div>
+          <div class="arch-node-tags">
+            <span>risk_manager.py</span>
+            <span>learning_engine.py</span>
+          </div>
+        </div>
+
+        <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none">
+            <path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg></div>
+
+        <div class="arch-node exec">
+          <div class="arch-node-badge">Layer 4</div>
+          <div class="arch-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          <div class="arch-node-name">Execution & Data</div>
+          <div class="arch-node-metrics">
+            <span class="arch-metric">1,843 lines</span>
+            <span class="arch-metric">8 indicators</span>
+          </div>
+          <div class="arch-node-tags">
+            <span>execution_mt5.py</span>
+            <span>data_provider.py</span>
+          </div>
+        </div>
+
+        <div class="arch-connector"><svg viewBox="0 0 40 24" fill="none">
+            <path d="M0 12 L32 12 M24 6 L32 12 L24 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg></div>
+
+        <div class="arch-node cloud">
+          <div class="arch-node-badge">Layer 5</div>
+          <div class="arch-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+            </svg>
+          </div>
+          <div class="arch-node-name">Cloud & Monitoring</div>
+          <div class="arch-node-metrics">
+            <span class="arch-metric">733 lines</span>
+            <span class="arch-metric">Supabase</span>
+          </div>
+          <div class="arch-node-tags">
+            <span>cloud_reporter.py</span>
+            <span>backtester.py</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MODULE GRID -->
+      <div class="dd-subtitle reveal" style="margin-top:3.5rem;">Key Modules — Detailed Breakdown</div>
+      <div class="module-grid-full reveal">
+        <div class="module-card">
+          <div class="module-file">ml_regime.py</div>
+          <div class="module-lines">1,527 lines</div>
+          <div class="module-desc">5-state regime classifier (SIDEWAYS → PENDING_BREAKOUT). Uses 9 ML features with
+            sin/cos time encoding. RandomForest base + LightGBM V2 variant via class inheritance.</div>
+        </div>
+        <div class="module-card">
+          <div class="module-file">strategy_logic.py</div>
+          <div class="module-lines">2,721 lines</div>
+          <div class="module-desc">Core grid trading engine. Dynamic grid levels from ML predictions. Smart Gap
+            (Z-Score) prevents entries during sharp directional moves. Multi-step trailing + breakeven at +15 pips.
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-file">learning_engine.py</div>
+          <div class="module-lines">2,193 lines</div>
+          <div class="module-desc">LearningEngine (model versioning + rollback) + AdaptiveParameterEngine (auto-tunes
+            grid/SELL/TF params, session lot multipliers, max positions — all from live trade data).</div>
+        </div>
+        <div class="module-card">
+          <div class="module-file">execution_mt5.py</div>
+          <div class="module-lines">2,162 lines</div>
+          <div class="module-desc">MT5Executor — complete broker bridge: market + pending order execution, order
+            modification with auto-fix, ManualOrderProtector adds SL/TP + breakeven + trailing to manual trades.</div>
+        </div>
+        <div class="module-card">
+          <div class="module-file">cloud_reporter.py</div>
+          <div class="module-lines">796 lines</div>
+          <div class="module-desc">Non-blocking async Supabase reporter via background thread. BotStatusPayload
+            dataclass with 15+ fields. Queue(maxsize=1000), rate limiter, 5-min error cooldown + auto re-enable.</div>
+        </div>
+        <div class="module-card">
+          <div class="module-file">data_provider.py</div>
+          <div class="module-lines">635 lines</div>
+          <div class="module-desc">Live MT5 + CSV data hub. Calculates ATR, RSI, EMA, ADX, Bollinger Bands (with squeeze
+            detection), Stochastic, Z-Score, and Hurst Exponent (R/S analysis for trend/mean-reversion).</div>
+        </div>
+        <div class="module-card">
+          <div class="module-file">backtester_engine.py</div>
+          <div class="module-lines">600 lines</div>
+          <div class="module-desc">High-precision backtester using identical live components. Tick-by-tick M1
+            simulation, 2% fill rejection rate, dynamic spread during high volatility, realistic slippage + commission.
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-file">risk_manager.py</div>
+          <div class="module-lines">—</div>
+          <div class="module-desc">12+ protection layers: ML drift kill switch, daily equity stop, de-leverage tiers,
+            anomaly detection, news filter integration, session-based scaling, dangerous hour blocking.</div>
+        </div>
+        <div class="module-card">
+          <div class="module-file">news_filter.py</div>
+          <div class="module-lines">—</div>
+          <div class="module-desc">Auto-suspends trading during high-impact events (FOMC, NFP, CPI). Calendar refresh
+            scheduling with _should_refresh_calendar. Event parsing via _parse_news_events.</div>
+        </div>
+        <div class="module-card">
+          <div class="module-file">online_learning_engine.py</div>
+          <div class="module-lines">506 lines</div>
+          <div class="module-desc">Real-time volatility learning — Layer 1 OnlineVolatilityLearner only (Layers 2-4
+            SAC/PER/MetaController removed for production stability). Feeds MLRegimePredictor retraining.</div>
+        </div>
+      </div>
+
+      <!-- DATA FLOW -->
+      <div class="dd-subtitle reveal" style="margin-top:3.5rem;">Data Flow Pipeline — 182 Traced Flows</div>
+      <div class="data-flow-pipeline reveal">
+        <div class="df-step">
+          <div class="df-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="14" rx="2" />
+              <path d="M7 8h10M7 12h6" />
+            </svg>
+          </div>
+          <div class="df-label">MT5 OHLCV Feed</div>
+          <div class="df-detail">M1/M5/H1/M30 via DataProvider</div>
+        </div>
+        <div class="df-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </div>
+        <div class="df-step">
+          <div class="df-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <div class="df-label">Indicator Engine</div>
+          <div class="df-detail">ATR · RSI · EMA · ADX · BB · Z-Score · Hurst</div>
+        </div>
+        <div class="df-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </div>
+        <div class="df-step ml">
+          <div class="df-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a4 4 0 014 4v1a4 4 0 01-8 0V6a4 4 0 014-4z" />
+              <path d="M6 21v-1a6 6 0 0112 0v1" />
+              <circle cx="12" cy="7" r="1" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="df-label">ML Regime</div>
+          <div class="df-detail">9 features → 5-state classifier + volatility forecast</div>
+        </div>
+        <div class="df-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </div>
+        <div class="df-step">
+          <div class="df-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14" />
+              <path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07" />
+            </svg>
+          </div>
+          <div class="df-label">Grid Engine</div>
+          <div class="df-detail">Dynamic levels · Smart Gap · Session-aware spacing</div>
+        </div>
+        <div class="df-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </div>
+        <div class="df-step risk">
+          <div class="df-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="df-label">Risk Filter</div>
+          <div class="df-detail">12+ layers · News filter · Kill switches</div>
+        </div>
+        <div class="df-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </div>
+        <div class="df-step">
+          <div class="df-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          <div class="df-label">MT5 Execution</div>
+          <div class="df-detail">Market/Pending orders · Retry · Auto-fix</div>
+        </div>
+        <div class="df-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </div>
+        <div class="df-step cloud">
+          <div class="df-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+            </svg>
+          </div>
+          <div class="df-label">Cloud Sync</div>
+          <div class="df-detail">Supabase · Async queue · Alerts</div>
+        </div>
+      </div>
+
+      <!-- RISK PROTECTION -->
+      <div class="dd-subtitle reveal" style="margin-top:3.5rem;">Risk Protection — 12+ Layers</div>
+      <div class="risk-grid reveal">
+        <div class="risk-item"><span class="risk-num">01</span><span class="risk-name">ML Model Drift Kill
+            Switch</span><span class="risk-detail">Auto-pause at 3× predicted ATR ratio</span></div>
+        <div class="risk-item"><span class="risk-num">02</span><span class="risk-name">Daily Equity Stop</span><span
+            class="risk-detail">Hard drawdown limit per trading day</span></div>
+        <div class="risk-item"><span class="risk-num">03</span><span class="risk-name">De-leverage Tiers</span><span
+            class="risk-detail">Progressive position sizing reduction</span></div>
+        <div class="risk-item"><span class="risk-num">04</span><span class="risk-name">Anomaly Kill Switch</span><span
+            class="risk-detail">Auto-pause on detected market anomalies</span></div>
+        <div class="risk-item"><span class="risk-num">05</span><span class="risk-name">News Filter</span><span
+            class="risk-detail">Suspend during FOMC, NFP, CPI events</span></div>
+        <div class="risk-item"><span class="risk-num">06</span><span class="risk-name">Session Scaling</span><span
+            class="risk-detail">Different risk for Asia / EU / US / Overlap</span></div>
+        <div class="risk-item"><span class="risk-num">07</span><span class="risk-name">Dangerous Hour
+            Detector</span><span class="risk-detail">ML-identified losing time windows</span></div>
+        <div class="risk-item"><span class="risk-num">08</span><span class="risk-name">Basket Close Logic</span><span
+            class="risk-detail">Profit-based cluster closing targets</span></div>
+        <div class="risk-item"><span class="risk-num">09</span><span class="risk-name">Breakeven Lock</span><span
+            class="risk-detail">Lock profit at +15 pips on winning trades</span></div>
+        <div class="risk-item"><span class="risk-num">10</span><span class="risk-name">Multi-step Trailing</span><span
+            class="risk-detail">Tighter trailing as profit increases</span></div>
+        <div class="risk-item"><span class="risk-num">11</span><span class="risk-name">Position Protection
+            Retry</span><span class="risk-detail">Ensures SL/TP on all open positions</span></div>
+        <div class="risk-item"><span class="risk-num">12</span><span class="risk-name">Manual Order Guard</span><span
+            class="risk-detail">Auto-protects manual MT5 trades with SL/TP</span></div>
       </div>
 
     </div>
+  </section>
 
-    <!-- MFE/MAE DIAGNOSIS -->
-    <div class="perf-diagnosis reveal">
-      <div class="diag-card">
-        <div class="diag-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+  <!-- FEATURE MATRIX -->
+  <section id="matrix">
+    <div class="container">
+      <div style="margin-bottom:2.5rem;">
+        <span class="section-tag">Comparison</span>
+        <h2 class="section-title">Feature Matrix</h2>
+      </div>
+      <div class="matrix-wrap reveal">
+        <table class="feature-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>v1</th>
+              <th class="flagship">v2</th>
+              <th>v3</th>
+              <th>v4</th>
+              <th>v5</th>
+              <th>v6</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ML Regime Detection</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-part">~</td>
+              <td class="icon-part">~</td>
+            </tr>
+            <tr>
+              <td>Adaptive Grid Trading</td>
+              <td class="icon-part">~</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-part">~</td>
+              <td class="icon-part">~</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-yes">&#10003;</td>
+            </tr>
+            <tr>
+              <td>Online Learning</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-part">~</td>
+              <td class="icon-part">~</td>
+            </tr>
+            <tr>
+              <td>Fuzzy Logic / ANFIS</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-yes">&#10003;</td>
+            </tr>
+            <tr>
+              <td>State Machine Arch.</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-yes">&#10003;</td>
+            </tr>
+            <tr>
+              <td>Multi-Layer Risk (12+)</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-part">~</td>
+              <td class="icon-part">~</td>
+            </tr>
+            <tr>
+              <td>Cloud Monitoring</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+            </tr>
+            <tr>
+              <td>News Filter</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-no">&#8212;</td>
+              <td class="icon-yes">&#10003;</td>
+              <td class="icon-yes">&#10003;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LIVE PERFORMANCE -->
+  <section id="performance">
+    <div class="container">
+      <div style="margin-bottom:2.5rem;">
+        <span class="section-tag">Live Data</span>
+        <h2 class="section-title">Trading Performance</h2>
+        <p class="section-desc text-muted">1,029 real trades from GoldTrader2 production (Feb 9 &ndash; Mar 16, 2026)
+          &mdash; data synced to Supabase in real-time. Performance segmented by git branch to show iterative
+          improvement.</p>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="perf-stats reveal">
+        <div class="perf-stat-card">
+          <div class="perf-stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <div class="perf-stat-value">1,029</div>
+          <div class="perf-stat-label">Total Trades</div>
+          <div class="perf-stat-sub">Feb 9 &ndash; Mar 16, 2026</div>
         </div>
-        <div class="diag-content">
-          <div class="diag-title">Adaptive Parameter Diagnosis</div>
-          <div class="diag-badge">SL_TOO_TIGHT</div>
-          <p class="diag-desc">AdaptiveParameterEngine analyzed 445 trades and detected that <strong>41% of losses</strong> had MFE &gt; 30 pips &mdash; the stop-loss was triggered before the trade could realize its full potential. The system auto-recommends increasing SL ATR multiplier by +0.3 and breakeven trigger by +10 pips.</p>
+        <div class="perf-stat-card">
+          <div class="perf-stat-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+          </div>
+          <div class="perf-stat-value">38.0%</div>
+          <div class="perf-stat-label">Win Rate</div>
+          <div class="perf-stat-sub">391 W / 465 L / 144 BE</div>
+        </div>
+        <div class="perf-stat-card">
+          <div class="perf-stat-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div class="perf-stat-value">1.14</div>
+          <div class="perf-stat-label">Profit Factor</div>
+          <div class="perf-stat-sub">Overall across all branches</div>
+        </div>
+        <div class="perf-stat-card">
+          <div class="perf-stat-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17l9.2-9.2M17 17V7H7" />
+            </svg>
+          </div>
+          <div class="perf-stat-value">+$254</div>
+          <div class="perf-stat-label">Net PnL</div>
+          <div class="perf-stat-sub">+$254.22 on $2,000 account</div>
         </div>
       </div>
-      <div class="diag-metrics">
-        <div class="diag-metric">
-          <span class="diag-metric-val">226.9</span>
-          <span class="diag-metric-label">Avg Win (pips)</span>
+
+      <!-- CHARTS GRID -->
+      <div class="perf-charts reveal">
+
+        <!-- Branch Comparison -->
+        <div class="perf-chart-card" style="grid-column: 1 / -1;">
+          <div class="perf-chart-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <path d="M6 3v12" />
+              <circle cx="18" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <path d="M18 9a9 9 0 01-9 9" />
+            </svg>
+            Branch Performance Comparison
+          </div>
+          <div class="branch-compare">
+            <div class="branch-row">
+              <div class="branch-info">
+                <span class="branch-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    width="14" height="14">
+                    <path d="M6 3v12" />
+                    <circle cx="18" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <path d="M18 9a9 9 0 01-9 9" />
+                  </svg> main</span>
+                <span class="branch-period">Feb 9 &ndash; 18 &middot; Full system + Evolution Agent</span>
+              </div>
+              <div class="branch-metrics">
+                <span class="branch-trades">525 trades</span>
+                <span class="branch-wr">40.6% WR</span>
+                <span class="branch-pnl green">+$399.47</span>
+                <span class="branch-pf">PF: 1.36</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill green-fill" style="width:100%"></div>
+              </div>
+            </div>
+            <div class="branch-row">
+              <div class="branch-info">
+                <span class="branch-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    width="14" height="14">
+                    <path d="M6 3v12" />
+                    <circle cx="18" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <path d="M18 9a9 9 0 01-9 9" />
+                  </svg> no-evolution-bot</span>
+                <span class="branch-period">Feb 19 &ndash; 27, Mar 6+ &middot; Simplified ensemble</span>
+              </div>
+              <div class="branch-metrics">
+                <span class="branch-trades">258 trades</span>
+                <span class="branch-wr">36.4% WR</span>
+                <span class="branch-pnl red">-$64.55</span>
+                <span class="branch-pf">PF: 0.88</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:41.6%;background:var(--cyan)"></div>
+              </div>
+              <div class="branch-phases">
+                <span class="phase-tag green-phase">Phase 1 (Feb 19&ndash;27): +$130.90 &middot; 147t &middot; 42%
+                  WR</span>
+                <span class="phase-tag red-phase">Phase 2 (Mar 6+): -$195.45 &middot; 92t &middot; market
+                  drawdown</span>
+              </div>
+            </div>
+            <div class="branch-row">
+              <div class="branch-info">
+                <span class="branch-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    width="14" height="14">
+                    <path d="M6 3v12" />
+                    <circle cx="18" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <path d="M18 9a9 9 0 01-9 9" />
+                  </svg> add-fuzzy</span>
+                <span class="branch-period">Mar 2 &ndash; 5 &middot; Fuzzy regime test week</span>
+              </div>
+              <div class="branch-metrics">
+                <span class="branch-trades">169 trades</span>
+                <span class="branch-wr">33.1% WR</span>
+                <span class="branch-pnl red">-$74.31</span>
+                <span class="branch-pf">PF: 0.67</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill red-fill" style="width:27.2%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="branch-insight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <path
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span><strong>no-evolution-bot</strong> (simplified ensemble, removed ML deadcode) was highly profitable in
+              Phase 1 (+$131 on 147 trades). March losses were market-driven (XAUUSD regime shift).
+              <strong>add-fuzzy</strong> over-detected SIDEWAYS regime &mdash; triggered excessive Grid trades in a
+              trending market. <strong>main</strong> baseline with full ML + Grid was most profitable by volume.</span>
+          </div>
         </div>
-        <div class="diag-metric">
-          <span class="diag-metric-val">163.2</span>
-          <span class="diag-metric-label">Avg Loss (pips)</span>
+
+        <!-- Regime Performance -->
+        <div class="perf-chart-card">
+          <div class="perf-chart-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a10 10 0 0110 10" />
+            </svg>
+            Regime Performance
+          </div>
+          <canvas id="chart-regime" height="200"></canvas>
+          <div class="perf-chart-legend" id="legend-regime"></div>
         </div>
-        <div class="diag-metric">
-          <span class="diag-metric-val">40.9%</span>
-          <span class="diag-metric-label">SL Too Tight</span>
+
+        <!-- Session Distribution -->
+        <div class="perf-chart-card">
+          <div class="perf-chart-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+            </svg>
+            Session Breakdown
+          </div>
+          <canvas id="chart-sessions" height="200"></canvas>
         </div>
-        <div class="diag-metric">
-          <span class="diag-metric-val">19.2%</span>
-          <span class="diag-metric-label">Exit Too Early</span>
+
+        <!-- Strategy Split -->
+        <div class="perf-chart-card">
+          <div class="perf-chart-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            Strategy Split (main branch)
+          </div>
+          <div class="strategy-compare">
+            <div class="strategy-item">
+              <div class="strategy-header">
+                <span class="strategy-name">Trend Follow</span>
+                <span class="strategy-pnl green">+$358.71</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill green-fill" style="width:90%"></div>
+              </div>
+              <div class="strategy-meta">147 trades &middot; 42.9% win rate &middot; Primary alpha source</div>
+            </div>
+            <div class="strategy-item">
+              <div class="strategy-header">
+                <span class="strategy-name">Grid Trading</span>
+                <span class="strategy-pnl green">+$54.71</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:14%;background:var(--cyan)"></div>
+              </div>
+              <div class="strategy-meta">399 trades &middot; 40.4% win rate &middot; Volume generator</div>
+            </div>
+            <div class="strategy-divider"></div>
+            <div class="strategy-item">
+              <div class="strategy-header">
+                <span class="strategy-name">Combined</span>
+                <span class="strategy-pnl gold">+$399.08</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:100%"></div>
+              </div>
+              <div class="strategy-meta">PF 1.36 &middot; Both strategies profitable on main branch</div>
+            </div>
+          </div>
         </div>
-        <div class="diag-metric">
-          <span class="diag-metric-val">44.0%</span>
-          <span class="diag-metric-label">Wrong Direction</span>
+
+        <!-- Daily PnL -->
+        <div class="perf-chart-card">
+          <div class="perf-chart-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <rect x="3" y="12" width="4" height="9" />
+              <rect x="10" y="7" width="4" height="14" />
+              <rect x="17" y="3" width="4" height="18" />
+            </svg>
+            Daily Summary (Mar 2&ndash;5)
+          </div>
+          <canvas id="chart-daily" height="200"></canvas>
         </div>
-        <div class="diag-metric">
-          <span class="diag-metric-val">0.59</span>
-          <span class="diag-metric-label">Capture Ratio</span>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights">
+    <div class="container">
+      <div style="margin-bottom:2.5rem;">
+        <span class="section-tag">Innovations</span>
+        <h2 class="section-title">Technical Highlights</h2>
+      </div>
+      <div class="highlights-grid">
+
+        <div class="hl-card reveal">
+          <div class="hl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" />
+              <path d="M12 8v4l3 3" />
+            </svg>
+          </div>
+          <div class="hl-title">5-State Regime Engine</div>
+          <p class="hl-desc">RandomForest/LightGBM classifies the market into 5 states in real-time. Each state drives
+            different grid spacing, risk sizing, and trailing stop behavior.</p>
+        </div>
+
+        <div class="hl-card reveal">
+          <div class="hl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3l18 18M9 9a3 3 0 004.24 4.24" />
+              <path d="M10.73 5.08A10 10 0 0121 12" />
+            </svg>
+          </div>
+          <div class="hl-title">Smart Gap Grid</div>
+          <p class="hl-desc">Z-Score based gap expansion prevents the grid from opening new levels during sharp
+            directional moves, avoiding "knife-catching" scenarios.</p>
+        </div>
+
+        <div class="hl-card reveal">
+          <div class="hl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div class="hl-title">Multi-Layer Risk (12+)</div>
+          <p class="hl-desc">Model drift kill switch, daily equity stop, de-leverage tiers, anomaly detection, and
+            auto-pause during high-impact news events.</p>
+        </div>
+
+        <div class="hl-card reveal">
+          <div class="hl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <div class="hl-title">Online Learning Engine</div>
+          <p class="hl-desc">Continuously analyses MFE/MAE distributions to auto-tune stop-loss and trailing triggers.
+            No manual parameter re-optimization needed.</p>
+        </div>
+
+        <div class="hl-card reveal">
+          <div class="hl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+            </svg>
+          </div>
+          <div class="hl-title">Real-time Cloud Dashboard</div>
+          <p class="hl-desc">Trade events, PnL metrics, and system health are streamed to Supabase in real-time,
+            accessible via a mobile-friendly dashboard anywhere.</p>
+        </div>
+
+        <div class="hl-card reveal">
+          <div class="hl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+          <div class="hl-title">Fuzzy Logic &amp; ANFIS (v4-v6)</div>
+          <p class="hl-desc">Research branch exploring Adaptive Neuro-Fuzzy Inference Systems for risk parameter
+            decisions, blending neural learning with interpretable rules.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PLUTUS COMPLIANCE -->
+  <section id="compliance">
+    <div class="container">
+      <div style="margin-bottom:2.5rem;">
+        <span class="section-tag">ALGOTRADE Standard</span>
+        <h2 class="section-title">PLUTUS Compliance</h2>
+      </div>
+      <div class="compliance-grid">
+        <div class="radar-wrap reveal">
+          <canvas id="radar-chart" width="380" height="340"></canvas>
+        </div>
+        <div class="compliance-info reveal">
+          <h3>Estimated Score</h3>
+          <div class="score-badge">~70% — Gold Badge</div>
+          <p class="text-muted" style="margin-bottom:1.5rem;font-size:0.9rem;">Evaluated against the 7 PLUTUS
+            open-source conformity aspects for ALGOTRADE collaborated projects.</p>
+          <div class="compliance-bars">
+            <div class="bar-row">
+              <div class="bar-label"><span>Documentation</span><span>50%</span></div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:50%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Coding</span><span>70%</span></div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:70%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Data</span><span>40%</span></div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:40%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Abstraction</span><span>60%</span></div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:60%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Backtesting</span><span>70%</span></div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:70%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Optimization</span><span>80%</span></div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:80%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Paper Trading</span><span>90%</span></div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:90%"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<!-- HIGHLIGHTS -->
-<section id="highlights">
-  <div class="container">
-    <div style="margin-bottom:2.5rem;">
-      <span class="section-tag">Innovations</span>
-      <h2 class="section-title">Technical Highlights</h2>
+  <!-- VERSION EXPLORER -->
+  <section id="explorer">
+    <div class="container">
+      <div style="margin-bottom:2rem;">
+        <span class="section-tag">Interactive</span>
+        <h2 class="section-title">Version Explorer</h2>
+        <p class="section-desc text-muted">Click any version tab to explore its technical stack, key innovations, and
+          browse source code inline.</p>
+      </div>
+      <div id="explorerRoot"></div>
     </div>
-    <div class="highlights-grid">
+  </section>
 
-      <div class="hl-card reveal">
-        <div class="hl-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/></svg>
-        </div>
-        <div class="hl-title">5-State Regime Engine</div>
-        <p class="hl-desc">RandomForest/LightGBM classifies the market into 5 states in real-time. Each state drives different grid spacing, risk sizing, and trailing stop behavior.</p>
+  <!-- REPOSITORIES -->
+  <section id="repositories">
+    <div class="container">
+      <div style="margin-bottom:2.5rem;">
+        <span class="section-tag">Source Code</span>
+        <h2 class="section-title">Repositories</h2>
       </div>
+      <div class="repo-grid">
 
-      <div class="hl-card reveal">
-        <div class="hl-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18M9 9a3 3 0 004.24 4.24"/><path d="M10.73 5.08A10 10 0 0121 12"/></svg>
-        </div>
-        <div class="hl-title">Smart Gap Grid</div>
-        <p class="hl-desc">Z-Score based gap expansion prevents the grid from opening new levels during sharp directional moves, avoiding "knife-catching" scenarios.</p>
+        <a href="https://github.com/pckienuit/GoldTraderBot" target="_blank" class="repo-card reveal">
+          <div class="repo-header">
+            <span class="repo-name">GoldTraderBot</span>
+            <span class="badge badge-origin" style="margin:0">Origin</span>
+          </div>
+          <p class="repo-desc">Dual-strategy prototype: M5 Trend + M1 Grid. First MT5 Python bridge. Monolithic,
+            proof-of-concept.</p>
+          <div class="repo-meta">
+            <span>16 commits</span><span>Jan 2026</span><span>Python</span>
+          </div>
+          <span class="btn btn-outline btn-sm">View on GitHub</span>
+        </a>
+
+        <a href="https://github.com/pckienuit/GoldTrader2" target="_blank" class="repo-card reveal">
+          <div class="repo-header">
+            <span class="repo-name">GoldTrader2</span>
+            <span class="badge badge-flagship" style="margin:0">&#9733; Flagship</span>
+          </div>
+          <p class="repo-desc">Production ML-driven adaptive grid. 136 commits, 15+ modules, Supabase dashboard, live
+            MT5.</p>
+          <div class="repo-meta">
+            <span>136 commits</span><span>Mar 2026</span><span>Python</span>
+          </div>
+          <span class="btn btn-primary btn-sm">View on GitHub</span>
+        </a>
+
+        <a href="https://github.com/pckienuit/GoldTrader3" target="_blank" class="repo-card reveal">
+          <div class="repo-header">
+            <span class="repo-name">GoldTrader3</span>
+            <span class="badge badge-exp" style="margin:0">Experimental</span>
+          </div>
+          <p class="repo-desc">Deep OOP refactor of v2. Strict separation of concerns, abstract base classes, DI
+            pattern.</p>
+          <div class="repo-meta">
+            <span>13 commits</span><span>Mar 2026</span><span>Python</span>
+          </div>
+          <span class="btn btn-outline btn-sm">View on GitHub</span>
+        </a>
+
+        <a href="https://github.com/pckienuit/GoldTrader4" target="_blank" class="repo-card reveal">
+          <div class="repo-header">
+            <span class="repo-name">GoldTrader4</span>
+            <span class="badge badge-exp" style="margin:0">Experimental</span>
+          </div>
+          <p class="repo-desc">First Fuzzy Logic integration. Membership functions for market states, defuzzification
+            for risk sizing.</p>
+          <div class="repo-meta">
+            <span>6 commits</span><span>Mar 2026</span><span>Python</span>
+          </div>
+          <span class="btn btn-outline btn-sm">View on GitHub</span>
+        </a>
+
+        <a href="https://github.com/pckienuit/GoldTrader5" target="_blank" class="repo-card reveal">
+          <div class="repo-header">
+            <span class="repo-name">GoldTrader5</span>
+            <span class="badge badge-research" style="margin:0">Advanced</span>
+          </div>
+          <p class="repo-desc">State Machine architecture with Fuzzy Brain decision engine and cluster-based regime
+            detection.</p>
+          <div class="repo-meta">
+            <span>10 commits</span><span>Apr 2026</span><span>Python</span>
+          </div>
+          <span class="btn btn-outline btn-sm">View on GitHub</span>
+        </a>
+
+        <a href="https://github.com/pckienuit/GoldTrader6" target="_blank" class="repo-card reveal">
+          <div class="repo-header">
+            <span class="repo-name">GoldTrader6</span>
+            <span class="badge badge-research" style="margin:0">Latest Research</span>
+          </div>
+          <p class="repo-desc">ANFIS risk modules — Adaptive Neuro-Fuzzy Inference System blending neural learning with
+            fuzzy rules.</p>
+          <div class="repo-meta">
+            <span>8 commits</span><span>May 2026</span><span>Python</span>
+          </div>
+          <span class="btn btn-outline btn-sm">View on GitHub</span>
+        </a>
+
       </div>
-
-      <div class="hl-card reveal">
-        <div class="hl-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="hl-title">Multi-Layer Risk (12+)</div>
-        <p class="hl-desc">Model drift kill switch, daily equity stop, de-leverage tiers, anomaly detection, and auto-pause during high-impact news events.</p>
-      </div>
-
-      <div class="hl-card reveal">
-        <div class="hl-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        </div>
-        <div class="hl-title">Online Learning Engine</div>
-        <p class="hl-desc">Continuously analyses MFE/MAE distributions to auto-tune stop-loss and trailing triggers. No manual parameter re-optimization needed.</p>
-      </div>
-
-      <div class="hl-card reveal">
-        <div class="hl-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
-        </div>
-        <div class="hl-title">Real-time Cloud Dashboard</div>
-        <p class="hl-desc">Trade events, PnL metrics, and system health are streamed to Supabase in real-time, accessible via a mobile-friendly dashboard anywhere.</p>
-      </div>
-
-      <div class="hl-card reveal">
-        <div class="hl-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-        </div>
-        <div class="hl-title">Fuzzy Logic &amp; ANFIS (v4-v6)</div>
-        <p class="hl-desc">Research branch exploring Adaptive Neuro-Fuzzy Inference Systems for risk parameter decisions, blending neural learning with interpretable rules.</p>
-      </div>
-
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- PLUTUS COMPLIANCE -->
-<section id="compliance">
-  <div class="container">
-    <div style="margin-bottom:2.5rem;">
-      <span class="section-tag">ALGOTRADE Standard</span>
-      <h2 class="section-title">PLUTUS Compliance</h2>
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">Gold<span class="text-gold">Trader</span></div>
+      <p>Built by <strong>Phan Chi Kien</strong> &nbsp;&middot;&nbsp; ALGOTRADE Internship Application 2026</p>
+      <p><a href="https://github.com/pckienuit" target="_blank">github.com/pckienuit</a></p>
     </div>
-    <div class="compliance-grid">
-      <div class="radar-wrap reveal">
-        <canvas id="radar-chart" width="380" height="340"></canvas>
-      </div>
-      <div class="compliance-info reveal">
-        <h3>Estimated Score</h3>
-        <div class="score-badge">~70% — Gold Badge</div>
-        <p class="text-muted" style="margin-bottom:1.5rem;font-size:0.9rem;">Evaluated against the 7 PLUTUS open-source conformity aspects for ALGOTRADE collaborated projects.</p>
-        <div class="compliance-bars">
-          <div class="bar-row"><div class="bar-label"><span>Documentation</span><span>50%</span></div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>Coding</span><span>70%</span></div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>Data</span><span>40%</span></div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>Abstraction</span><span>60%</span></div><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>Backtesting</span><span>70%</span></div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>Optimization</span><span>80%</span></div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>Paper Trading</span><span>90%</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  </footer>
 
-<!-- VERSION EXPLORER -->
-<section id="explorer">
-  <div class="container">
-    <div style="margin-bottom:2rem;">
-      <span class="section-tag">Interactive</span>
-      <h2 class="section-title">Version Explorer</h2>
-      <p class="section-desc text-muted">Click any version tab to explore its technical stack, key innovations, and browse source code inline.</p>
-    </div>
-    <div id="explorerRoot"></div>
-  </div>
-</section>
-
-<!-- REPOSITORIES -->
-<section id="repositories">
-  <div class="container">
-    <div style="margin-bottom:2.5rem;">
-      <span class="section-tag">Source Code</span>
-      <h2 class="section-title">Repositories</h2>
-    </div>
-    <div class="repo-grid">
-
-      <a href="https://github.com/pckienuit/GoldTraderBot" target="_blank" class="repo-card reveal">
-        <div class="repo-header">
-          <span class="repo-name">GoldTraderBot</span>
-          <span class="badge badge-origin" style="margin:0">Origin</span>
-        </div>
-        <p class="repo-desc">Dual-strategy prototype: M5 Trend + M1 Grid. First MT5 Python bridge. Monolithic, proof-of-concept.</p>
-        <div class="repo-meta">
-          <span>16 commits</span><span>Jan 2026</span><span>Python</span>
-        </div>
-        <span class="btn btn-outline btn-sm">View on GitHub</span>
-      </a>
-
-      <a href="https://github.com/pckienuit/GoldTrader2" target="_blank" class="repo-card reveal">
-        <div class="repo-header">
-          <span class="repo-name">GoldTrader2</span>
-          <span class="badge badge-flagship" style="margin:0">&#9733; Flagship</span>
-        </div>
-        <p class="repo-desc">Production ML-driven adaptive grid. 136 commits, 15+ modules, Supabase dashboard, live MT5.</p>
-        <div class="repo-meta">
-          <span>136 commits</span><span>Mar 2026</span><span>Python</span>
-        </div>
-        <span class="btn btn-primary btn-sm">View on GitHub</span>
-      </a>
-
-      <a href="https://github.com/pckienuit/GoldTrader3" target="_blank" class="repo-card reveal">
-        <div class="repo-header">
-          <span class="repo-name">GoldTrader3</span>
-          <span class="badge badge-exp" style="margin:0">Experimental</span>
-        </div>
-        <p class="repo-desc">Deep OOP refactor of v2. Strict separation of concerns, abstract base classes, DI pattern.</p>
-        <div class="repo-meta">
-          <span>13 commits</span><span>Mar 2026</span><span>Python</span>
-        </div>
-        <span class="btn btn-outline btn-sm">View on GitHub</span>
-      </a>
-
-      <a href="https://github.com/pckienuit/GoldTrader4" target="_blank" class="repo-card reveal">
-        <div class="repo-header">
-          <span class="repo-name">GoldTrader4</span>
-          <span class="badge badge-exp" style="margin:0">Experimental</span>
-        </div>
-        <p class="repo-desc">First Fuzzy Logic integration. Membership functions for market states, defuzzification for risk sizing.</p>
-        <div class="repo-meta">
-          <span>6 commits</span><span>Mar 2026</span><span>Python</span>
-        </div>
-        <span class="btn btn-outline btn-sm">View on GitHub</span>
-      </a>
-
-      <a href="https://github.com/pckienuit/GoldTrader5" target="_blank" class="repo-card reveal">
-        <div class="repo-header">
-          <span class="repo-name">GoldTrader5</span>
-          <span class="badge badge-research" style="margin:0">Advanced</span>
-        </div>
-        <p class="repo-desc">State Machine architecture with Fuzzy Brain decision engine and cluster-based regime detection.</p>
-        <div class="repo-meta">
-          <span>10 commits</span><span>Apr 2026</span><span>Python</span>
-        </div>
-        <span class="btn btn-outline btn-sm">View on GitHub</span>
-      </a>
-
-      <a href="https://github.com/pckienuit/GoldTrader6" target="_blank" class="repo-card reveal">
-        <div class="repo-header">
-          <span class="repo-name">GoldTrader6</span>
-          <span class="badge badge-research" style="margin:0">Latest Research</span>
-        </div>
-        <p class="repo-desc">ANFIS risk modules — Adaptive Neuro-Fuzzy Inference System blending neural learning with fuzzy rules.</p>
-        <div class="repo-meta">
-          <span>8 commits</span><span>May 2026</span><span>Python</span>
-        </div>
-        <span class="btn btn-outline btn-sm">View on GitHub</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-logo">Gold<span class="text-gold">Trader</span></div>
-    <p>Built by <strong>Phan Chi Kien</strong> &nbsp;&middot;&nbsp; ALGOTRADE Internship Application 2026</p>
-    <p><a href="https://github.com/pckienuit" target="_blank">github.com/pckienuit</a></p>
-  </div>
-</footer>
-
-<script src="project_data.js"></script>
-<script src="script.js"></script>
+  <script src="project_data.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
