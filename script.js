@@ -296,9 +296,9 @@ function buildExplorer(){
       <div class="version-info-panel">
         <div class="vi-header"><span class="badge ${v.badgeClass}">${v.badge}</span><div class="vi-name">${v.name}</div><div class="vi-date">${v.date}</div></div>
         <div class="vi-stats">
-          <div class="vi-stat"><span class="vi-stat-val">${v.commits}</span><span class="vi-stat-label">Commits</span></div>
-          <div class="vi-stat"><span class="vi-stat-val">${v.modules}</span><span class="vi-stat-label">Modules</span></div>
-          <div class="vi-stat"><span class="vi-stat-val">${v.lines}</span><span class="vi-stat-label">Lines</span></div>
+          <div class="vi-stat"><span class="vi-stat-val" data-countup="${v.commits}">0</span><span class="vi-stat-label">Commits</span></div>
+          <div class="vi-stat"><span class="vi-stat-val" data-countup="${v.modules}">0</span><span class="vi-stat-label">Modules</span></div>
+          <div class="vi-stat"><span class="vi-stat-val" data-countup="${v.lines}">0</span><span class="vi-stat-label">Lines</span></div>
           <div class="vi-stat"><span class="vi-stat-val">${v.status}</span><span class="vi-stat-label">Status</span></div>
         </div>
         <div class="vi-section-title">Tech Stack</div>
@@ -320,7 +320,9 @@ function buildExplorer(){
       root.querySelectorAll('.explorer-tab').forEach(t=>t.classList.remove('active'));
       root.querySelectorAll('.explorer-panel').forEach(p=>p.classList.remove('active'));
       tab.classList.add('active');
-      document.getElementById(`panel-${id}`).classList.add('active');
+      const activePanel = document.getElementById(`panel-${id}`);
+      activePanel.classList.add('active');
+      if (window.triggerCountUp) window.triggerCountUp(activePanel);
       const w=document.getElementById(`cv-wrap-${id}`);
       if(w&&!w.dataset.built){ buildCodeViewer(`cv-wrap-${id}`, VERSION_META.find(x=>x.id===id)); w.dataset.built='1'; }
     });
@@ -361,11 +363,33 @@ function initRadar(){
 
 // ── REVEAL + COUNT-UP ──────────────────────────────────────
 function initReveal(){
-  const countUp=el=>{ const t=+el.dataset.target,step=Math.ceil(t/40); let c=0; const iv=setInterval(()=>{ c=Math.min(c+step,t); el.textContent=c; if(c>=t)clearInterval(iv); },30); };
-  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); e.target.querySelectorAll('[data-target]').forEach(countUp); obs.unobserve(e.target); } }),{threshold:.12});
+  const countUp = el => {
+    if (el.dataset.target) {
+      const t = parseFloat(el.dataset.target);
+      if (isNaN(t)) return;
+      const isF = el.dataset.target.includes('.');
+      const step = t / 40; let c = 0;
+      const iv = setInterval(() => { c += step; if (c >= t) { c = t; clearInterval(iv); } el.textContent = isF ? c.toFixed(1) : Math.floor(c).toLocaleString(); }, 30);
+    } else if (el.dataset.countup) {
+      const val = String(el.dataset.countup);
+      const match = val.match(/^([^\d]*)([\d,.]+)([^\d]*)$/);
+      if (!match) { el.textContent = val; return; }
+      const pre = match[1] || '', numStr = match[2].replace(/,/g, ''), suf = match[3] || '';
+      const t = parseFloat(numStr);
+      if (isNaN(t)) { el.textContent = val; return; }
+      const isF = numStr.includes('.');
+      const step = t / 40; let c = 0;
+      const iv = setInterval(() => { c += step; if (c >= t) { c = t; clearInterval(iv); } el.textContent = pre + (isF ? c.toFixed(1) : Math.floor(c).toLocaleString()) + suf; }, 30);
+    }
+  };
+  window.triggerCountUp = (container) => container.querySelectorAll('[data-target], [data-countup]').forEach(countUp);
+  
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); window.triggerCountUp(e.target); obs.unobserve(e.target); } }),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-  const hObs=new IntersectionObserver(entries=>{ if(entries[0].isIntersecting){ document.querySelectorAll('[data-target]').forEach(countUp); hObs.disconnect(); } },{threshold:.3});
+  
+  const hObs=new IntersectionObserver(entries=>{ if(entries[0].isIntersecting){ window.triggerCountUp(document); hObs.disconnect(); } },{threshold:.3});
   const hero=document.getElementById('hero'); if(hero) hObs.observe(hero);
+  
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 }
 

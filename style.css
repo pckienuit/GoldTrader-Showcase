@@ -1880,3 +1880,64 @@ footer a:hover { color: var(--gold); }
   }
   .nav-links.mobile-open li:last-child a { border-bottom: none; }
 }
+
+/* === SCROLL REVEAL ANIMATIONS === */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for grid items */
+.highlights-grid .reveal:nth-child(1) { transition-delay: 0s; }
+.highlights-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
+.highlights-grid .reveal:nth-child(3) { transition-delay: 0.2s; }
+.highlights-grid .reveal:nth-child(4) { transition-delay: 0.3s; }
+.highlights-grid .reveal:nth-child(5) { transition-delay: 0.4s; }
+.highlights-grid .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+/* Scale effect for specific elements */
+.arch-diagram.reveal {
+  transform: scale(0.95);
+}
+.arch-diagram.reveal.visible {
+  transform: scale(1);
+}
+
+/* Progress Bar Animations */
+.reveal .bar-fill {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+.reveal.visible .bar-fill {
+  transform: scaleX(1);
+}
+
+/* Canvas Chart Animations */
+.reveal canvas {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, opacity 0.5s ease;
+}
+.reveal.visible canvas {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+.reveal #chart-regime {
+  clip-path: circle(0% at center);
+}
+.reveal.visible #chart-regime {
+  clip-path: circle(100% at center);
+}
+.reveal #chart-daily {
+  clip-path: inset(100% 0 0 0);
+}
+.reveal.visible #chart-daily {
+  clip-path: inset(0 0 0 0);
+}
