@@ -754,6 +754,10 @@ table.feature-table tr:hover td { background: rgba(255,255,255,0.02); }
   width: 100%;
 }
 
+.explorer-panel > div[id^="cv-wrap-"] {
+  position: relative;
+}
+
 /* Code Viewer Panel */
 .code-viewer-panel {
   background: var(--bg-card);
@@ -762,8 +766,8 @@ table.feature-table tr:hover td { background: rgba(255,255,255,0.02); }
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: 100%;          /* = version info natural content height via grid stretch */
-  min-height: 480px;
+  position: absolute;
+  inset: 0;
   min-width: 0;
 }
 
