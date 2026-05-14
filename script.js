@@ -164,3 +164,69 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
   }
 });
+
+// === MODAL LOGIC ===
+let currentProject = null;
+
+window.openProject = function(projectName) {
+  if (!window.PROJECT_DATA || !window.PROJECT_DATA[projectName]) {
+    alert("Code for this version is not available locally.");
+    return;
+  }
+  
+  currentProject = projectName;
+  const modal = document.getElementById('code-modal');
+  const title = document.getElementById('modal-title');
+  const fileList = document.getElementById('file-list');
+  const content = document.getElementById('modal-content');
+  
+  title.textContent = projectName + " Source";
+  fileList.innerHTML = '';
+  content.innerHTML = '<div class="markdown-body text-center text-muted" style="margin-top: 2rem;">Select a file from the sidebar to view its contents.</div>';
+  
+  const files = window.PROJECT_DATA[projectName].files;
+  const fileNames = Object.keys(files).sort();
+  
+  fileNames.forEach(fileName => {
+    const li = document.createElement('li');
+    li.className = 'file-item';
+    
+    // Simple icon logic
+    let icon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>';
+    if (fileName.endsWith('.py')) icon = '<span style="color:#38BDF8;font-weight:bold;font-size:10px;">PY</span>';
+    else if (fileName.endsWith('.md')) icon = '<span style="color:#F59E0B;font-weight:bold;font-size:10px;">MD</span>';
+    
+    li.innerHTML = icon + ' ' + fileName;
+    li.onclick = () => {
+      document.querySelectorAll('.file-item').forEach(el => el.classList.remove('active'));
+      li.classList.add('active');
+      viewFile(projectName, fileName);
+    };
+    fileList.appendChild(li);
+  });
+  
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+};
+
+window.closeModal = function() {
+  const modal = document.getElementById('code-modal');
+  modal.classList.remove('show');
+  document.body.style.overflow = '';
+};
+
+function viewFile(projectName, fileName) {
+  const contentDiv = document.getElementById('modal-content');
+  const content = window.PROJECT_DATA[projectName].files[fileName];
+  
+  if (fileName.endsWith('.md')) {
+    contentDiv.innerHTML = '<div class="markdown-body">' + marked.parse(content) + '</div>';
+  } else {
+    // Escape HTML
+    const escaped = content.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const langClass = fileName.endsWith('.py') ? 'language-python' : 'language-markup';
+    contentDiv.innerHTML = '<pre><code class="' + langClass + '">' + escaped + '</code></pre>';
+    // Trigger Prism highlight
+    Prism.highlightAllUnder(contentDiv);
+  }
+}
