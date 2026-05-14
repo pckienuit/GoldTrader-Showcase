@@ -25,6 +25,9 @@
       <li><a href="#repositories">Repos</a></li>
     </ul>
     <a href="https://github.com/pckienuit" target="_blank" class="btn btn-primary btn-sm nav-cta">GitHub</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
   <!-- HERO -->
@@ -58,7 +61,7 @@
   <!-- ABSTRACT -->
   <section id="abstract">
     <div class="container">
-      <div class="text-center" style="margin-bottom:2.5rem;">
+      <div class="section-header centered">
         <span class="section-tag">Overview</span>
         <h2 class="section-title">What is GoldTrader?</h2>
       </div>
@@ -79,7 +82,7 @@
   <!-- LIVE PERFORMANCE -->
   <section id="performance">
     <div class="container">
-      <div style="margin-bottom:2.5rem;">
+      <div class="section-header">
         <span class="section-tag">Live Data</span>
         <h2 class="section-title">Trading Performance</h2>
         <p class="section-desc text-muted">1,029 real trades from GoldTrader2 production (Feb 9 &ndash; Mar 16, 2026)
@@ -132,7 +135,8 @@
         </div>
       </div>
 
-      <!-- CHARTS GRID -->
+      <!-- CHARTS GRID - collapsible -->
+      <div class="perf-more-wrap" id="perf-more-wrap">
       <div class="perf-charts reveal">
 
         <!-- Branch Comparison -->
@@ -313,6 +317,14 @@
         </div>
 
       </div>
+      </div><!-- /perf-more-wrap -->
+
+      <div class="show-more-bar" id="perf-toggle-bar">
+        <button class="btn-show-more" id="perf-toggle-btn" onclick="toggleSection('perf-more-wrap','perf-toggle-btn')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg>
+          Show More
+        </button>
+      </div>
 
     </div>
   </section>
@@ -320,7 +332,7 @@
   <!-- HIGHLIGHTS -->
   <section id="highlights">
     <div class="container">
-      <div style="margin-bottom:2.5rem;">
+      <div class="section-header">
         <span class="section-tag">Innovations</span>
         <h2 class="section-title">Technical Highlights</h2>
       </div>
@@ -402,7 +414,7 @@
   <!-- DEEP DIVE -->
   <section id="deep-dive">
     <div class="container">
-      <div style="margin-bottom:3rem;">
+      <div class="section-header">
         <span class="section-tag">Architecture</span>
         <h2 class="section-title">GoldTrader2 — Deep Dive</h2>
         <p class="section-desc text-muted">The flagship system: 15+ modules, 182 data flows, 12,000+ lines of production
@@ -528,6 +540,16 @@
         </div>
 
       </div>
+
+      <!-- DEEP DIVE EXTRA - collapsible -->
+      <div class="show-more-bar" id="dd-toggle-bar">
+        <button class="btn-show-more" id="dd-toggle-btn" onclick="toggleSection('dd-more-wrap','dd-toggle-btn')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg>
+          Show More
+        </button>
+      </div>
+
+      <div class="perf-more-wrap" id="dd-more-wrap">
 
       <!-- MODULE GRID -->
       <div class="dd-subtitle reveal" style="margin-top:3.5rem;">Key Modules — Detailed Breakdown</div>
@@ -729,13 +751,15 @@
             class="risk-detail">Auto-protects manual MT5 trades with SL/TP</span></div>
       </div>
 
+      </div><!-- /dd-more-wrap -->
+
     </div>
   </section>
 
   <!-- TIMELINE -->
   <section id="timeline">
     <div class="container">
-      <div class="text-center" style="margin-bottom:3rem;">
+      <div class="section-header centered">
         <span class="section-tag">Evolution</span>
         <h2 class="section-title">System Timeline</h2>
         <p class="section-desc text-muted" style="margin:0 auto;">From prototype to production — 6 versions across 4
@@ -865,7 +889,7 @@
   <!-- FEATURE MATRIX -->
   <section id="matrix">
     <div class="container">
-      <div style="margin-bottom:2.5rem;">
+      <div class="section-header">
         <span class="section-tag">Comparison</span>
         <h2 class="section-title">Feature Matrix</h2>
       </div>
@@ -964,7 +988,7 @@
   <!-- VERSION EXPLORER -->
   <section id="explorer">
     <div class="container">
-      <div style="margin-bottom:2rem;">
+      <div class="section-header">
         <span class="section-tag">Interactive</span>
         <h2 class="section-title">Version Explorer</h2>
         <p class="section-desc text-muted">Click any version tab to explore its technical stack, key innovations, and
@@ -977,7 +1001,7 @@
   <!-- REPOSITORIES -->
   <section id="repositories">
     <div class="container">
-      <div style="margin-bottom:2.5rem;">
+      <div class="section-header">
         <span class="section-tag">Source Code</span>
         <h2 class="section-title">Repositories</h2>
       </div>

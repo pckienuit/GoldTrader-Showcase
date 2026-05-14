@@ -549,6 +549,69 @@ function initPerfCharts(){
   }
 }
 
+// ── SCROLL SPY ─────────────────────────────────────────────
+function initScrollSpy(){
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          a.classList.toggle('nav-active', a.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+}
+
+// ── HAMBURGER MENU ─────────────────────────────────────────
+function initHamburger(){
+  const btn = document.getElementById('nav-hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  if(!btn || !navLinks) return;
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    btn.classList.toggle('open');
+    navLinks.classList.toggle('mobile-open');
+  });
+
+  // Close on link click
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      btn.classList.remove('open');
+      navLinks.classList.remove('mobile-open');
+    });
+  });
+
+  // Close on outside click
+  document.addEventListener('click', e => {
+    if(!btn.contains(e.target) && !navLinks.contains(e.target)){
+      btn.classList.remove('open');
+      navLinks.classList.remove('mobile-open');
+    }
+  });
+}
+
+// ── TOGGLE SECTION (Show More / Show Less) ─────────────────
+function toggleSection(wrapId, btnId) {
+  const wrap = document.getElementById(wrapId);
+  const btn  = document.getElementById(btnId);
+  if (!wrap || !btn) return;
+
+  const isOpen = wrap.classList.toggle('expanded');
+  btn.classList.toggle('open', isOpen);
+  btn.querySelector('span') && (btn.querySelector('span').textContent = isOpen ? 'Show Less' : 'Show More');
+
+  // Update text node (the button text is a text node after the SVG)
+  const textNode = [...btn.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+  if (textNode) textNode.textContent = isOpen ? ' Show Less' : ' Show More';
+}
+
 // ── MAIN ───────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded',()=>{
   initParticles();
@@ -556,4 +619,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   initPerfCharts();
   initReveal();
   buildExplorer();
+  initScrollSpy();
+  initHamburger();
 });
