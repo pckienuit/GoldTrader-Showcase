@@ -369,10 +369,191 @@ function initReveal(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 }
 
+// ── PERFORMANCE CHARTS ─────────────────────────────────────
+function initPerfCharts(){
+
+  // -- Regime Donut Chart (main branch - 621 trades) --
+  const regimeCanvas = document.getElementById('chart-regime');
+  if(regimeCanvas){
+    const ctx = regimeCanvas.getContext('2d');
+    const W = regimeCanvas.width = regimeCanvas.offsetWidth;
+    const H = regimeCanvas.height = 200;
+    const cx = W/2, cy = H/2, R = Math.min(cx,cy) - 20, r = R * 0.55;
+
+    const regimes = [
+      { name:'TRENDING', count:330, wr:40.9, profit:319.18, color:'#F59E0B' },
+      { name:'PENDING_BREAKOUT', count:271, wr:41.0, profit:83.87, color:'#38BDF8' },
+      { name:'SIDEWAYS', count:7, wr:28.6, profit:-15.71, color:'#64748B' },
+      { name:'STRONG_TREND', count:7, wr:14.3, profit:8.14, color:'#22C55E' },
+      { name:'MILD_TREND', count:6, wr:33.3, profit:3.60, color:'#334155' },
+    ];
+    const total = regimes.reduce((s,r)=>s+r.count,0);
+    let startAngle = -Math.PI/2;
+
+    regimes.forEach(reg=>{
+      const slice = (reg.count/total) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, startAngle, startAngle+slice);
+      ctx.arc(cx, cy, r, startAngle+slice, startAngle, true);
+      ctx.closePath();
+      ctx.fillStyle = reg.color;
+      ctx.fill();
+      startAngle += slice;
+    });
+
+    // Center text
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = 'bold 22px Archivo, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('621', cx, cy-8);
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '10px Space Grotesk, sans-serif';
+    ctx.fillText('main', cx, cy+10);
+
+    // Legend
+    const legend = document.getElementById('legend-regime');
+    if(legend){
+      legend.innerHTML = regimes.filter(r=>r.count>5).map(r=>
+        `<span class="legend-item"><span class="legend-dot" style="background:${r.color}"></span>${r.name} (${r.count}) ${r.profit>=0?'+':''}$${r.profit.toFixed(0)}</span>`
+      ).join('');
+    }
+  }
+
+  // -- Session Bar Chart (main branch) --
+  const sessCanvas = document.getElementById('chart-sessions');
+  if(sessCanvas){
+    const ctx = sessCanvas.getContext('2d');
+    const W = sessCanvas.width = sessCanvas.offsetWidth;
+    const H = sessCanvas.height = 200;
+
+    const sessions = [
+      { name:'Asia', count:221, profit:49.68, wr:38.0, color:'#38BDF8' },
+      { name:'Europe', count:160, profit:68.81, wr:38.8, color:'#F59E0B' },
+      { name:'US', count:157, profit:112.34, wr:43.9, color:'#22C55E' },
+      { name:'EU-US', count:82, profit:123.09, wr:42.7, color:'#FBBF24' },
+    ];
+    const maxCount = Math.max(...sessions.map(s=>s.count));
+    const padL = 60, padR = 20, padT = 10, padB = 30;
+    const chartW = W - padL - padR;
+    const barH = 28, gap = 12;
+
+    sessions.forEach((s,i)=>{
+      const y = padT + i * (barH + gap);
+      const barW = (s.count / maxCount) * chartW;
+
+      // Label
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '11px Space Grotesk, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(s.name, padL - 8, y + barH/2);
+
+      // Bar bg
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath();
+      ctx.roundRect(padL, y, chartW, barH, 4);
+      ctx.fill();
+
+      // Bar fill
+      ctx.fillStyle = s.color + '80';
+      ctx.beginPath();
+      ctx.roundRect(padL, y, barW, barH, 4);
+      ctx.fill();
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(padL, y, barW, barH, 4);
+      ctx.stroke();
+
+      // Value
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = 'bold 11px Archivo, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${s.count} trades`, padL + barW + 6, y + barH/2 - 5);
+      ctx.fillStyle = s.profit >= 0 ? '#22C55E' : '#EF4444';
+      ctx.font = '10px Space Grotesk, sans-serif';
+      ctx.fillText(`+$${Math.abs(s.profit).toFixed(0)}`, padL + barW + 6, y + barH/2 + 8);
+    });
+  }
+
+  // -- Daily PnL Bar Chart --
+  const dailyCanvas = document.getElementById('chart-daily');
+  if(dailyCanvas){
+    const ctx = dailyCanvas.getContext('2d');
+    const W = dailyCanvas.width = dailyCanvas.offsetWidth;
+    const H = dailyCanvas.height = 200;
+
+    const days = [
+      { date:'Mar 02', trades:55, profit:-28.14, wr:36.2 },
+      { date:'Mar 03', trades:116, profit:-36.61, wr:46.1 },
+      { date:'Mar 04', trades:158, profit:-53.77, wr:42.7 },
+      { date:'Mar 05', trades:172, profit:-65.35, wr:41.2 },
+    ];
+
+    const padL = 45, padR = 15, padT = 15, padB = 35;
+    const chartW = W - padL - padR;
+    const chartH = H - padT - padB;
+    const maxVal = Math.max(...days.map(d=>Math.abs(d.profit)));
+    const barW = Math.min(40, (chartW / days.length) * 0.6);
+    const spacing = chartW / days.length;
+
+    // Zero line
+    const zeroY = padT + chartH * 0.15;
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();
+    ctx.moveTo(padL, zeroY);
+    ctx.lineTo(W - padR, zeroY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#64748B';
+    ctx.font = '9px Space Grotesk, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('$0', padL - 5, zeroY + 3);
+
+    days.forEach((d,i)=>{
+      const x = padL + i * spacing + spacing/2 - barW/2;
+      const barH = (Math.abs(d.profit) / maxVal) * (chartH * 0.75);
+      const y = zeroY;
+      const color = d.profit >= 0 ? '#22C55E' : '#EF4444';
+
+      // Bar
+      ctx.fillStyle = color + '40';
+      ctx.beginPath();
+      ctx.roundRect(x, y, barW, barH, [0,0,4,4]);
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(x, y, barW, barH, [0,0,4,4]);
+      ctx.stroke();
+
+      // Value label
+      ctx.fillStyle = color;
+      ctx.font = 'bold 10px Archivo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`-$${Math.abs(d.profit).toFixed(0)}`, x + barW/2, y + barH + 14);
+
+      // Date label
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '10px Space Grotesk, sans-serif';
+      ctx.fillText(d.date, x + barW/2, H - 8);
+
+      // Trades count on top
+      ctx.fillStyle = '#64748B';
+      ctx.font = '9px Space Grotesk, sans-serif';
+      ctx.fillText(`${d.trades}t`, x + barW/2, y - 6);
+    });
+  }
+}
+
 // ── MAIN ───────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded',()=>{
   initParticles();
   initRadar();
+  initPerfCharts();
   initReveal();
   buildExplorer();
 });

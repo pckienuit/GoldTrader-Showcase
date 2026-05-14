@@ -17,6 +17,7 @@
     <li><a href="#explorer">Explorer</a></li>
     <li><a href="#deep-dive">Architecture</a></li>
     <li><a href="#matrix">Features</a></li>
+    <li><a href="#performance">Performance</a></li>
     <li><a href="#compliance">PLUTUS</a></li>
     <li><a href="#repositories">Repos</a></li>
   </ul>
@@ -466,6 +467,216 @@
         </tbody>
       </table>
     </div>
+  </div>
+</section>
+
+
+<!-- LIVE PERFORMANCE -->
+<section id="performance">
+  <div class="container">
+    <div style="margin-bottom:2.5rem;">
+      <span class="section-tag">Live Data</span>
+      <h2 class="section-title">Trading Performance</h2>
+      <p class="section-desc text-muted">1,029 real trades from GoldTrader2 production (Feb 9 &ndash; Mar 12, 2026) &mdash; data synced to Supabase in real-time. Performance segmented by git branch to show iterative improvement.</p>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="perf-stats reveal">
+      <div class="perf-stat-card">
+        <div class="perf-stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="perf-stat-value">1,029</div>
+        <div class="perf-stat-label">Total Trades</div>
+        <div class="perf-stat-sub">Feb 9 &ndash; Mar 12, 2026</div>
+      </div>
+      <div class="perf-stat-card">
+        <div class="perf-stat-icon cyan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="perf-stat-value">39.2%</div>
+        <div class="perf-stat-label">Win Rate</div>
+        <div class="perf-stat-sub">391 wins / 1,029 total</div>
+      </div>
+      <div class="perf-stat-card">
+        <div class="perf-stat-icon green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="perf-stat-value">1.14</div>
+        <div class="perf-stat-label">Profit Factor</div>
+        <div class="perf-stat-sub">Overall across all branches</div>
+      </div>
+      <div class="perf-stat-card">
+        <div class="perf-stat-icon green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+        </div>
+        <div class="perf-stat-value">+$302</div>
+        <div class="perf-stat-label">Net PnL</div>
+        <div class="perf-stat-sub">+$302.79 on $2,000 account</div>
+      </div>
+    </div>
+
+    <!-- CHARTS GRID -->
+    <div class="perf-charts reveal">
+
+      <!-- Branch Comparison -->
+      <div class="perf-chart-card" style="grid-column: 1 / -1;">
+        <div class="perf-chart-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg>
+          Branch Performance Comparison
+        </div>
+        <div class="branch-compare">
+          <div class="branch-row">
+            <div class="branch-info">
+              <span class="branch-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg> main</span>
+              <span class="branch-period">Feb 9 &ndash; 20</span>
+            </div>
+            <div class="branch-metrics">
+              <span class="branch-trades">621 trades</span>
+              <span class="branch-wr">40.4% WR</span>
+              <span class="branch-pnl green">+$399.08</span>
+              <span class="branch-pf">PF: 1.36</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill green-fill" style="width:100%"></div></div>
+          </div>
+          <div class="branch-row">
+            <div class="branch-info">
+              <span class="branch-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg> add-fuzzy</span>
+              <span class="branch-period">Feb 21 &ndash; Mar 4</span>
+            </div>
+            <div class="branch-metrics">
+              <span class="branch-trades">301 trades</span>
+              <span class="branch-wr">39.2% WR</span>
+              <span class="branch-pnl green">+$82.21</span>
+              <span class="branch-pf">PF: 1.16</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:48.5%;background:var(--cyan)"></div></div>
+          </div>
+          <div class="branch-row">
+            <div class="branch-info">
+              <span class="branch-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/></svg> no-evolution-bot</span>
+              <span class="branch-period">Mar 5 &ndash; 12</span>
+            </div>
+            <div class="branch-metrics">
+              <span class="branch-trades">78 trades</span>
+              <span class="branch-wr">28.2% WR</span>
+              <span class="branch-pnl red">-$178.50</span>
+              <span class="branch-pf">PF: 0.47</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill red-fill" style="width:12.6%"></div></div>
+          </div>
+        </div>
+        <div class="branch-insight">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          <span><strong>main</strong> (baseline ML + Grid) is the most profitable branch. <strong>add-fuzzy</strong> introduced fuzzy regime params &mdash; still profitable but lower PF. <strong>no-evolution-bot</strong> simplified the adaptive engine &mdash; underperformed due to reduced market adaptability.</span>
+        </div>
+      </div>
+
+      <!-- Regime Performance -->
+      <div class="perf-chart-card">
+        <div class="perf-chart-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0110 10"/></svg>
+          Regime Performance
+        </div>
+        <canvas id="chart-regime" height="200"></canvas>
+        <div class="perf-chart-legend" id="legend-regime"></div>
+      </div>
+
+      <!-- Session Distribution -->
+      <div class="perf-chart-card">
+        <div class="perf-chart-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Session Breakdown
+        </div>
+        <canvas id="chart-sessions" height="200"></canvas>
+      </div>
+
+      <!-- Strategy Split -->
+      <div class="perf-chart-card">
+        <div class="perf-chart-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Strategy Split (main branch)
+        </div>
+        <div class="strategy-compare">
+          <div class="strategy-item">
+            <div class="strategy-header">
+              <span class="strategy-name">Trend Follow</span>
+              <span class="strategy-pnl green">+$358.71</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill green-fill" style="width:90%"></div></div>
+            <div class="strategy-meta">147 trades &middot; 42.9% win rate &middot; Primary alpha source</div>
+          </div>
+          <div class="strategy-item">
+            <div class="strategy-header">
+              <span class="strategy-name">Grid Trading</span>
+              <span class="strategy-pnl green">+$54.71</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--cyan)"></div></div>
+            <div class="strategy-meta">399 trades &middot; 40.4% win rate &middot; Volume generator</div>
+          </div>
+          <div class="strategy-divider"></div>
+          <div class="strategy-item">
+            <div class="strategy-header">
+              <span class="strategy-name">Combined</span>
+              <span class="strategy-pnl gold">+$399.08</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+            <div class="strategy-meta">PF 1.36 &middot; Both strategies profitable on main branch</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily PnL -->
+      <div class="perf-chart-card">
+        <div class="perf-chart-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg>
+          Daily Summary (Mar 2&ndash;5)
+        </div>
+        <canvas id="chart-daily" height="200"></canvas>
+      </div>
+
+    </div>
+
+    <!-- MFE/MAE DIAGNOSIS -->
+    <div class="perf-diagnosis reveal">
+      <div class="diag-card">
+        <div class="diag-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        </div>
+        <div class="diag-content">
+          <div class="diag-title">Adaptive Parameter Diagnosis</div>
+          <div class="diag-badge">SL_TOO_TIGHT</div>
+          <p class="diag-desc">AdaptiveParameterEngine analyzed 445 trades and detected that <strong>41% of losses</strong> had MFE &gt; 30 pips &mdash; the stop-loss was triggered before the trade could realize its full potential. The system auto-recommends increasing SL ATR multiplier by +0.3 and breakeven trigger by +10 pips.</p>
+        </div>
+      </div>
+      <div class="diag-metrics">
+        <div class="diag-metric">
+          <span class="diag-metric-val">226.9</span>
+          <span class="diag-metric-label">Avg Win (pips)</span>
+        </div>
+        <div class="diag-metric">
+          <span class="diag-metric-val">163.2</span>
+          <span class="diag-metric-label">Avg Loss (pips)</span>
+        </div>
+        <div class="diag-metric">
+          <span class="diag-metric-val">40.9%</span>
+          <span class="diag-metric-label">SL Too Tight</span>
+        </div>
+        <div class="diag-metric">
+          <span class="diag-metric-val">19.2%</span>
+          <span class="diag-metric-label">Exit Too Early</span>
+        </div>
+        <div class="diag-metric">
+          <span class="diag-metric-val">44.0%</span>
+          <span class="diag-metric-label">Wrong Direction</span>
+        </div>
+        <div class="diag-metric">
+          <span class="diag-metric-val">0.59</span>
+          <span class="diag-metric-label">Capture Ratio</span>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
